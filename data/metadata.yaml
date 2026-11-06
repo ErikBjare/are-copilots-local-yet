@@ -318,12 +318,12 @@ https://github.com/olimorris/codecompanion.nvim:
 https://github.com/open-webui/open-webui:
   archived: false
   created: '2023-10-06'
-  fetched_at: '2026-12-01T19:02:10Z'
+  fetched_at: '2026-12-01T19:02:59Z'
   latest_release:
     date: '2026-11-25'
     tag: v0.13.5
   pushed_at: '2026-12-01'
-  stars: 159979
+  stars: 159980
 https://github.com/openai/codex:
   archived: false
   created: '2025-04-13'

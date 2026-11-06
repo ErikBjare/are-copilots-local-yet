@@ -143,7 +143,7 @@ Similar to/inspired by ChatGPT's "Advanced Data Analysis" feature (previously "C
 | [octogen](https://github.com/dbpunk-labs/octogen) |  | 280 |  | Local Code Interpreter executing in Docker environment. |
 | [terminal-x](https://github.com/davidfant/terminal-x) |  | 36 |  | Very early prototype that converts natural language into shell commands, unmaintained since Sept. 2021 |
 | [DODA](https://github.com/agentcasa/doda) |  |  |  | Electron based GUI for a local OpenAI Dev Assistant |
-| [Open WebUI](https://github.com/open-webui/open-webui) |  | 159979 | 2023-10-06 | Self-hosted chat UI for Ollama and OpenAI-compatible backends |
+| [Open WebUI](https://github.com/open-webui/open-webui) |  | 159980 | 2023-10-06 | Self-hosted chat UI for Ollama and OpenAI-compatible backends |
 
 ## ⚙️ Runtimes
 
