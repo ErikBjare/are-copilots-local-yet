@@ -180,6 +180,11 @@ Models relevant for local Copilot-use. Ordered by most recent first.
 | [SantaCoder](https://huggingface.co/bigcode/santacoder) | 1.1B | Python, Java, JavaScript | 337 | 2023-04 | Tiny model selectively trained on 3 languages from 'The Stack' |
 | [Qwen 2.5 Coder](https://github.com/QwenLM/Qwen2.5-Coder) | 32b | 92 different languages | 16875 | 2024-11 |  |
 | [Deepseek R1](https://huggingface.co/deepseek-ai/DeepSeek-R1) | 671B | Many | 14501 | 2025-01 |  |
+| [Qwen3-Coder](https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct) | 480B (35B active) | Many | 1397 | 2025-07 |  |
+| [Devstral Small 2507](https://huggingface.co/mistralai/Devstral-Small-2507) | 24B | Many | 377 | 2025-07 | Mistral agentic coding model; runs on a single 24GB GPU |
+| [DeepSeek-Coder-V2](https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct) | 16/236B (MoE, 21B active) | 338 | 719 | 2024-06 |  |
+| [StarCoder2](https://huggingface.co/bigcode/starcoder2-15b) | 3/7/15B | 600+ | 684 | 2024-02 |  |
+| [gpt-oss](https://huggingface.co/openai/gpt-oss-120b) | 20/120B (MoE) | Many | 5587 | 2025-08 | OpenAI's open-weight models; designed for single-GPU local inference |
 
 
 **Note:** due to the pace of new model releases, this section is doomed to be out of date.
@@ -191,6 +196,7 @@ Datasets relevant for training models.
 | Name                            | Size       | Languages   | :star:  | Released   | Notes   |
 | ------------------------------- | ---------- | ----------- | ------- | ---------- | ------- |
 | [The Stack](https://huggingface.co/datasets/bigcode/the-stack) | 3TB/6TB | 358 | 1188 | 2022-10 | Excludes weak-copyleft licenses (MPL, LGPL, EGL) since v1.1 |
+| [The Stack v2](https://huggingface.co/datasets/bigcode/the-stack-v2) | 67.5TB (raw) | 600+ | 737 | 2024-02 | Successor to The Stack; adds Software Heritage archive sources |
 
 
 ## Suggested setup
