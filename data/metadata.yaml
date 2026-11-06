@@ -2,7 +2,7 @@
 https://github.com/AntonOsika/gpt-engineer:
   archived: true
   created: '2023-04-29'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   latest_release:
     date: '2024-06-06'
     tag: v0.3.1
@@ -11,13 +11,13 @@ https://github.com/AntonOsika/gpt-engineer:
 https://github.com/David-Kunz/gen.nvim:
   archived: false
   created: '2023-09-30'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   pushed_at: '2025-05-03'
   stars: 1524
 https://github.com/ErikBjare/gptme:
   archived: false
   created: '2023-03-24'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   latest_release:
     date: '2026-11-29'
     tag: v0.38.0
@@ -26,12 +26,21 @@ https://github.com/ErikBjare/gptme:
 https://github.com/KillianLucas/open-interpreter:
   archived: false
   created: '2023-07-14'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   latest_release:
     date: '2026-11-28'
     tag: rust-v0.0.65
   pushed_at: '2026-12-01'
   stars: 69015
+https://github.com/Kilo-Org/kilocode:
+  archived: false
+  created: '2025-03-10'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-11-27'
+    tag: v7.8.40
+  pushed_at: '2026-12-01'
+  stars: 28176
 https://github.com/Lisoveliy/StarCoderEx:
   archived: true
   created: '2023-05-05'
@@ -41,27 +50,81 @@ https://github.com/Lisoveliy/StarCoderEx:
     tag: release1.0.5
   pushed_at: '2024-04-02'
   stars: 98
+https://github.com/OpenHands/OpenHands:
+  archived: false
+  created: '2024-03-13'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-11-29'
+    tag: v1.47.0
+  pushed_at: '2026-12-01'
+  stars: 94688
 https://github.com/Pythagora-io/gpt-pilot:
   archived: false
   created: '2023-08-16'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   pushed_at: '2026-06-18'
   stars: 33631
 https://github.com/QwenLM/Qwen2.5-Coder:
   archived: false
   created: '2024-04-16'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   pushed_at: '2026-03-24'
   stars: 16875
+https://github.com/QwenLM/qwen-code:
+  archived: false
+  created: '2025-06-26'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-11-29'
+    tag: sdk-typescript-v0.1.41
+  pushed_at: '2026-12-01'
+  stars: 31068
+https://github.com/RooCodeInc/Roo-Code:
+  archived: true
+  created: '2024-10-31'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-05-15'
+    tag: v3.54.0
+  pushed_at: '2026-05-15'
+  stars: 24235
+https://github.com/SWE-agent/SWE-agent:
+  archived: false
+  created: '2024-04-02'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2025-05-22'
+    tag: v1.1.0
+  pushed_at: '2026-11-23'
+  stars: 20901
 https://github.com/TabbyML/tabby:
   archived: false
   created: '2023-03-16'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   latest_release:
     date: '2026-01-25'
     tag: v0.32.0
   pushed_at: '2026-06-30'
   stars: 33944
+https://github.com/aaif-goose/goose:
+  archived: false
+  created: '2024-08-23'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-11-26'
+    tag: v1.61.1
+  pushed_at: '2026-12-01'
+  stars: 57202
+https://github.com/anomalyco/opencode:
+  archived: false
+  created: '2025-04-30'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-11-17'
+    tag: v1.19.6
+  pushed_at: '2026-12-01'
+  stars: 230440
 https://github.com/aseichter2007/ClipboardConqueror:
   archived: false
   created: '2023-11-06'
@@ -71,34 +134,67 @@ https://github.com/aseichter2007/ClipboardConqueror:
     tag: '1.00'
   pushed_at: '2025-01-11'
   stars: 444
+https://github.com/avante-corp/avante.nvim:
+  archived: false
+  created: '2024-08-14'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-10-31'
+    tag: v0.5.0
+  pushed_at: '2026-11-30'
+  stars: 18219
 https://github.com/bigcode-project/starcoder:
   archived: false
   created: '2023-04-24'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   pushed_at: '2024-02-27'
   stars: 7497
 https://github.com/biobootloader/mentat:
   archived: true
   created: '2023-07-25'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   latest_release:
     date: '2024-04-23'
     tag: v1.0.18
   pushed_at: '2025-01-07'
   stars: 2534
+https://github.com/charmbracelet/crush:
+  archived: false
+  created: '2025-05-21'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-11-27'
+    tag: v0.104.0
+  pushed_at: '2026-12-01'
+  stars: 29257
+https://github.com/cline/cline:
+  archived: false
+  created: '2024-07-06'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-11-26'
+    tag: v4.1.28
+  pushed_at: '2026-12-01'
+  stars: 72029
 https://github.com/continuedev/continue:
   archived: false
   created: '2023-05-24'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   latest_release:
     date: '2026-06-19'
     tag: v2.0.0-vscode
   pushed_at: '2026-11-29'
   stars: 36599
+https://github.com/cursor/cursor:
+  archived: false
+  created: '2023-03-12'
+  fetched_at: '2026-12-01T19:00:26Z'
+  pushed_at: '2026-05-12'
+  stars: 33372
 https://github.com/danielgross/localpilot:
   archived: false
   created: '2023-10-01'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   pushed_at: '2024-02-25'
   stars: 3328
 https://github.com/davidfant/terminal-x:
@@ -110,7 +206,7 @@ https://github.com/davidfant/terminal-x:
 https://github.com/dbpunk-labs/octogen:
   archived: false
   created: '2023-09-08'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   latest_release:
     date: '2023-10-23'
     tag: v0.5.1
@@ -119,49 +215,61 @@ https://github.com/dbpunk-labs/octogen:
 https://github.com/ennucore/clippinator:
   archived: false
   created: '2023-04-17'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   pushed_at: '2024-05-05'
   stars: 411
 https://github.com/ex3ndr/llama-coder:
   archived: false
   created: '2023-11-20'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   pushed_at: '2024-05-13'
   stars: 2080
 https://github.com/facebookresearch/codellama:
   archived: true
   created: '2023-08-24'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   pushed_at: '2024-08-12'
   stars: 16191
 https://github.com/fauxpilot/fauxpilot:
   archived: false
   created: '2022-08-03'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   pushed_at: '2024-04-09'
   stars: 14640
 https://github.com/freckletonj/uniteai:
   archived: false
   created: '2023-06-09'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   pushed_at: '2025-02-03'
   stars: 338
-https://github.com/getcursor/cursor:
+https://github.com/ggml-org/llama.cpp:
   archived: false
-  created: '2023-03-12'
-  fetched_at: '2026-12-01T18:59:48Z'
-  pushed_at: '2026-05-12'
-  stars: 33372
+  created: '2023-03-10'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-11-26'
+    tag: v1.1.0
+  pushed_at: '2026-12-01'
+  stars: 136915
+https://github.com/ggml-org/llama.vscode:
+  archived: false
+  created: '2025-01-06'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-11-30'
+    tag: v0.0.80
+  pushed_at: '2026-11-30'
+  stars: 1564
 https://github.com/github/copilot.vim:
   archived: false
   created: '2021-10-20'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   pushed_at: '2026-08-11'
   stars: 11729
 https://github.com/huggingface/huggingface-vscode:
   archived: false
   created: '2023-02-16'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   latest_release:
     date: '2023-09-26'
     tag: v0.1.0
@@ -170,7 +278,7 @@ https://github.com/huggingface/huggingface-vscode:
 https://github.com/jmorganca/ollama:
   archived: false
   created: '2023-06-26'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   latest_release:
     date: '2026-11-26'
     tag: v0.40.19
@@ -198,19 +306,55 @@ https://github.com/nvms/wingman:
   fetched_at: '2026-11-06T15:30:59Z'
   pushed_at: '2024-06-26'
   stars: 70
+https://github.com/olimorris/codecompanion.nvim:
+  archived: false
+  created: '2023-12-27'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-11-29'
+    tag: v20.4.0
+  pushed_at: '2026-11-29'
+  stars: 6963
+https://github.com/open-webui/open-webui:
+  archived: false
+  created: '2023-10-06'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-11-25'
+    tag: v0.13.5
+  pushed_at: '2026-12-01'
+  stars: 159979
+https://github.com/openai/codex:
+  archived: false
+  created: '2025-04-13'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-11-24'
+    tag: rust-v0.172.0
+  pushed_at: '2026-12-01'
+  stars: 136998
 https://github.com/paul-gauthier/aider:
   archived: false
   created: '2023-05-09'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   latest_release:
     date: '2025-08-09'
     tag: v0.86.0
   pushed_at: '2026-05-22'
   stars: 50338
+https://github.com/plandex-ai/plandex:
+  archived: false
+  created: '2023-10-24'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2025-07-16'
+    tag: cli/v2.2.1
+  pushed_at: '2025-10-03'
+  stars: 15934
 https://github.com/ravenscroftj/turbopilot:
   archived: true
   created: '2023-04-09'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   latest_release:
     date: '2023-08-29'
     tag: v0.2.1
@@ -219,7 +363,7 @@ https://github.com/ravenscroftj/turbopilot:
 https://github.com/rjmacarthy/twinny:
   archived: false
   created: '2023-08-21'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   latest_release:
     date: '2026-09-22'
     tag: v4.0.20
@@ -228,7 +372,7 @@ https://github.com/rjmacarthy/twinny:
 https://github.com/smallcloudai/refact:
   archived: true
   created: '2023-04-19'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   latest_release:
     date: '2026-05-14'
     tag: release/v8.0.4
@@ -237,12 +381,36 @@ https://github.com/smallcloudai/refact:
 https://github.com/srikanth235/privy:
   archived: false
   created: '2023-12-18'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   latest_release:
     date: '2024-02-22'
     tag: 0.2.8
   pushed_at: '2024-05-14'
   stars: 991
+https://github.com/vllm-project/vllm:
+  archived: false
+  created: '2023-02-09'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-11-16'
+    tag: v0.34.0
+  pushed_at: '2026-12-01'
+  stars: 97970
+https://github.com/voideditor/void:
+  archived: true
+  created: '2024-09-11'
+  fetched_at: '2026-12-01T19:00:26Z'
+  pushed_at: '2026-06-02'
+  stars: 28695
+https://github.com/zed-industries/zed:
+  archived: false
+  created: '2021-02-20'
+  fetched_at: '2026-12-01T19:00:26Z'
+  latest_release:
+    date: '2026-11-25'
+    tag: v1.30.2
+  pushed_at: '2026-12-01'
+  stars: 96138
 https://huggingface.co/Phind/Phind-CodeLlama-34B-v2:
   created: '2023-08-28'
   fetched_at: '2026-11-06T15:30:59Z'
@@ -255,7 +423,7 @@ https://huggingface.co/WizardLM/WizardCoder-15B-V1.0:
   stars: 761
 https://huggingface.co/WizardLM/WizardCoder-Python-34B-V1.0:
   created: '2023-08-26'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   pushed_at: '2024-01-19'
   stars: 774
 https://huggingface.co/bigcode/santacoder:
@@ -265,12 +433,12 @@ https://huggingface.co/bigcode/santacoder:
   stars: 337
 https://huggingface.co/datasets/bigcode/the-stack:
   created: '2022-10-03'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   pushed_at: '2026-08-03'
   stars: 1188
 https://huggingface.co/deepseek-ai/DeepSeek-R1:
   created: '2025-01-20'
-  fetched_at: '2026-12-01T18:59:48Z'
+  fetched_at: '2026-12-01T19:00:26Z'
   pushed_at: '2025-03-27'
   stars: 14501
 https://huggingface.co/replit/replit-code-v1-3b:

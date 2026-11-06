@@ -73,6 +73,7 @@ Editor extensions and servers that complete code using LLMs:
 | [KoboldAIConnect](https://github.com/Phiality-dot/KoboldAIConnect-VSCODE) | vscode |  | 2023-10-07 | Copilot clone using local KoboldAI backend |
 | [twinny](https://github.com/rjmacarthy/twinny) | vscode | 3712 | 2024-01-24 | The most no-nonsense locally hosted AI code completion plugin for VS Code |
 | [LocalCompletion](https://github.com/lufixSch/LocalCompletion) | vscode | 30 | 2023-11-15 | Inline completion with support for any OpenAI compatible backend |
+| [llama.vscode](https://github.com/ggml-org/llama.vscode) | vscode | 1564 | 2025-01-06 | llama.cpp's own extension: FIM completion against a local llama.cpp server |
 
 ## 💬 Editor Agents
 
@@ -87,6 +88,11 @@ Chat and agent extensions inside your editor:
 | [gen.nvim](https://github.com/David-Kunz/gen.nvim) | vim | 1524 | 2023-10-01 | Edit selection using custom prompts |
 | [rift](https://github.com/morph-labs/rift) |  | 3051 | 2023-06-20 | VSCode extension. Lets you write code by chatting, makes your IDE agentic, AI engineer that works alongside you. |
 | [Refact.AI](https://github.com/smallcloudai/refact) |  | 3530 | 2023-10-06 | Full self-hostable code completion, chat and training service, complete with VSCode extension. |
+| [Cline](https://github.com/cline/cline) | vscode | 72029 | 2024-07-06 | Autonomous agent in VS Code; BYOK, local models via Ollama/LM Studio |
+| [Roo Code](https://github.com/RooCodeInc/Roo-Code) | vscode | 24235 | 2024-10-31 | Cline fork that grew into a team-of-agents extension; archived 2026 |
+| [Kilo Code](https://github.com/Kilo-Org/kilocode) | vscode, jetbrains | 28176 | 2025-03-10 | Open-source agentic platform built on the Cline/Roo lineage |
+| [avante.nvim](https://github.com/avante-corp/avante.nvim) | vim | 18219 | 2024-08-14 | Cursor-style Neovim plugin; provider-configurable, local backends supported |
+| [CodeCompanion.nvim](https://github.com/olimorris/codecompanion.nvim) | vim | 6963 | 2023-12-27 | Neovim AI plugin with chat, inline and agent modes; Ollama adapter |
 
 ## 🖥️ IDEs
 
@@ -94,7 +100,9 @@ Editors with built-in LLM support:
 
 | Name | Editors | :star: | Released | Notes |
 | ---- | ------- | ------ | -------- | ----- |
-| [Cursor](https://github.com/getcursor/cursor) | vscode | 33372 | 2023-03-14 | Fork of VSCode, not open-source |
+| [Cursor](https://github.com/cursor/cursor) | vscode | 33372 | 2023-03-14 | Fork of VSCode, not open-source |
+| [Zed](https://github.com/zed-industries/zed) | zed | 96138 | 2021-02-20 | Native editor with Ollama/LM Studio providers and an agent panel |
+| [Void](https://github.com/voideditor/void) | vscode | 28695 | 2024-09-11 | Open-source Cursor alternative (VSCode fork); archived 2026 |
 
 ## ⌨️ CLI Agents
 
@@ -105,6 +113,12 @@ Terminal-based coding agents:
 | [aider](https://github.com/paul-gauthier/aider) |  | 50338 | 2023-06-08 | AI pair programming in your terminal, works well with pre-existing, larger codebases |
 | [gptme](https://github.com/ErikBjare/gptme) |  | 4498 |  | Supporting open models. Developed by me, @ErikBjare |
 | [mentat](https://github.com/biobootloader/mentat) |  | 2534 | 2023-07-25 | Mentat coordinates edits across multiple locations and files. |
+| [Codex CLI](https://github.com/openai/codex) |  | 136998 | 2025-04-13 | OpenAI's terminal agent; --oss runs it against a local open-weight model |
+| [OpenCode](https://github.com/anomalyco/opencode) |  | 230440 | 2025-04-30 | Provider-agnostic terminal agent with local provider support |
+| [Qwen Code](https://github.com/QwenLM/qwen-code) |  | 31068 | 2025-06-26 | Qwen's terminal agent, tuned for open-weight Qwen coder models |
+| [Crush](https://github.com/charmbracelet/crush) |  | 29257 | 2025-05-21 | Charm's glamorous terminal agent; any provider including local |
+| [Goose](https://github.com/aaif-goose/goose) |  | 57202 | 2024-08-23 | Extensible local agent with MCP extensions; install, execute, edit, test |
+| [Plandex](https://github.com/plandex-ai/plandex) |  | 15934 | 2023-10-24 | Plan-then-execute terminal agent aimed at large, real-world tasks |
 
 ## 🛠️ Autonomous
 
@@ -115,6 +129,8 @@ Tools that try to generate projects/features from specification:
 | [gpt-engineer](https://github.com/AntonOsika/gpt-engineer) |  | 54929 | 2023-06-06 | Specify what you want it to build, the AI asks for clarification, and then builds it. |
 | [gpt-pilot](https://github.com/Pythagora-io/gpt-pilot) |  | 33631 | 2023-07-18 | Very similar to gpt-engineer |
 | [clippinator](https://github.com/ennucore/clippinator) |  | 411 | 2023-04-15 | Uses a team of agents to plan, write, debug, and test |
+| [OpenHands](https://github.com/OpenHands/OpenHands) |  | 94688 | 2024-03-13 | AI-driven development platform; runs locally or in sandboxed containers |
+| [SWE-agent](https://github.com/SWE-agent/SWE-agent) |  | 20901 | 2024-04-02 | Issue-to-patch research agent (NeurIPS 2024); works with any LM |
 
 ## 🗨️ Chat Interfaces
 
@@ -127,6 +143,7 @@ Similar to/inspired by ChatGPT's "Advanced Data Analysis" feature (previously "C
 | [octogen](https://github.com/dbpunk-labs/octogen) |  | 280 |  | Local Code Interpreter executing in Docker environment. |
 | [terminal-x](https://github.com/davidfant/terminal-x) |  | 36 |  | Very early prototype that converts natural language into shell commands, unmaintained since Sept. 2021 |
 | [DODA](https://github.com/agentcasa/doda) |  |  |  | Electron based GUI for a local OpenAI Dev Assistant |
+| [Open WebUI](https://github.com/open-webui/open-webui) |  | 159979 | 2023-10-06 | Self-hosted chat UI for Ollama and OpenAI-compatible backends |
 
 ## ⚙️ Runtimes
 
@@ -135,6 +152,8 @@ Local model servers:
 | Name | Editors | :star: | Released | Notes |
 | ---- | ------- | ------ | -------- | ----- |
 | [ollama](https://github.com/jmorganca/ollama) |  | 188748 | 2023-08-27 | Easily get up and running with large language models locally. |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) |  | 136915 | 2023-03-10 | C/C++ inference for GGUF models; the local backend behind many tools |
+| [vLLM](https://github.com/vllm-project/vllm) |  | 97970 | 2023-02-09 | High-throughput serving engine for open-weight models |
 
 ## 🧰 Other
 
