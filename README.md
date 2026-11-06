@@ -67,7 +67,7 @@ Editor extensions and servers that complete code using LLMs:
 | [Tabby](https://github.com/TabbyML/tabby) | vscode, vim, jetbrains | 33944 | 2023-09-30 | Completes the cursor selection |
 | [turbopilot](https://github.com/ravenscroftj/turbopilot) | vscode | 3757 | 2023-04-10 | Completions with FIM support, inspired by fauxpilot |
 | [Llama Coder](https://github.com/ex3ndr/llama-coder) | vscode | 2080 | 2023-11-21 | Uses Ollama |
-| [HuggingFace-vscode](https://github.com/huggingface/huggingface-vscode) | vscode | 1315 | 2023-06-19 | Fork of Tabnine, supports Starcoder |
+| [llm-vscode](https://github.com/huggingface/llm-vscode) | vscode | 1315 | 2023-06-19 | Fork of Tabnine; renamed from huggingface-vscode, local completion via llm-ls |
 | [StarcoderEx](https://github.com/Lisoveliy/StarCoderEx) | vscode | 98 | 2023-05-05 | Completes the cursor selection |
 | [WizardCoder-VSC](https://github.com/mzbac/wizardCoder-vsc) | vscode | 147 | 2023-06-19 | PoC, article available |
 | [KoboldAIConnect](https://github.com/Phiality-dot/KoboldAIConnect-VSCODE) | vscode |  | 2023-10-07 | Copilot clone using local KoboldAI backend |
