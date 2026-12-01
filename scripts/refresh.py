@@ -99,6 +99,12 @@ def refresh(
     pinned = {e["link"] for e in entries if e.get("status")}
     links = sorted(all_links - meta.keys() if missing_only else all_links)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if missing_only:
+        # The README ages every row against the newest fetched_at. A partial
+        # fetch must not move that date: the other rows were not re-observed.
+        # Stamp new records with the existing snapshot date instead.
+        stamps = [v["fetched_at"] for v in meta.values() if v.get("fetched_at")]
+        now = max(stamps, default=now)
     failures = 0
     # Drop records for links no longer in data.yaml; keep the rest as fallback.
     result = {k: v for k, v in meta.items() if k in all_links}

@@ -142,4 +142,6 @@ def test_refresh_missing_only_fetches_new_links(tmp_path):
     meta = yaml.safe_load(m.read_text())
     assert meta["https://github.com/owner/known"] == old
     assert meta["https://github.com/owner/new"]["stars"] == 1
+    # A partial fetch keeps the snapshot date, so it cannot age the other rows.
+    assert meta["https://github.com/owner/new"]["fetched_at"] == old["fetched_at"]
     assert "https://github.com/owner/removed" not in meta
