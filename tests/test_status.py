@@ -29,8 +29,13 @@ def test_superseded_and_override():
     assert st(entry={"status": "archived"}, pushed_at="2026-10-30") == "archived"
 
 
+def test_archived_beats_superseded():
+    assert st(entry={"superseded_by": "X"}, archived=True) == "archived"
+
+
 def test_models_have_no_staleness_and_unknown_is_none():
     assert st("models", pushed_at="2020-01-01") is None
+    assert st("models", archived=True, pushed_at="2020-01-01") == "archived"
     assert compute_status("completion", {}, None, AS_OF) is None
 
 

@@ -24,13 +24,15 @@ def compute_status(
     """
     if entry.get("status"):
         return entry["status"]
+    meta = meta or {}
+    # Precedence: archived > superseded > age-based. Archived is a fact about
+    # the repo, so it applies to models and datasets too.
+    if meta.get("archived"):
+        return "archived"
     if entry.get("superseded_by"):
         return "superseded"
     if section in NO_STALENESS:
         return None
-    meta = meta or {}
-    if meta.get("archived"):
-        return "archived"
     pushed = meta.get("pushed_at")
     if not pushed:
         return None
