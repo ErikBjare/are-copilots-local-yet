@@ -41,3 +41,46 @@ def test_merge_keeps_fetched_at_when_unchanged():
         merge(old, {"stars": 6}, "2026-02-01T00:00:00Z")["fetched_at"]
         == "2026-02-01T00:00:00Z"
     )
+
+
+class _FakeResp:
+    def __init__(self, j, status=200):
+        self._j, self.status_code = j, status
+
+    def json(self):
+        return self._j
+
+    def raise_for_status(self):
+        pass
+
+
+class _RecordingSession:
+    def __init__(self):
+        self.calls = []
+
+    def get(self, url, headers=None, timeout=None):
+        self.calls.append((url, headers or {}))
+        if "huggingface.co" in url:
+            return _FakeResp({"likes": 0})
+        if url.endswith("/releases/latest"):
+            return _FakeResp({}, status=404)
+        return _FakeResp(
+            {
+                "stargazers_count": 1,
+                "created_at": "2024-01-01T00:00:00Z",
+                "pushed_at": "2024-02-01T00:00:00Z",
+                "archived": False,
+            }
+        )
+
+
+def test_github_token_only_sent_to_github(monkeypatch):
+    from refresh import fetch
+
+    monkeypatch.setenv("GITHUB_TOKEN", "secret")
+    s = _RecordingSession()
+    fetch("https://huggingface.co/bigcode/starcoder2-15b", s)
+    fetch("https://github.com/owner/repo", s)
+    for url, headers in s.calls:
+        has_token = headers.get("Authorization") == "Bearer secret"
+        assert has_token == url.startswith("https://api.github.com/"), url
