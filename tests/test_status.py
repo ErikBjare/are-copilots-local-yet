@@ -173,6 +173,12 @@ def test_releases_failure_keeps_repo_fields(tmp_path):
 
     out = fetch("https://github.com/owner/repo", _RateLimitedReleases())
     assert out["stars"] == 1 and "latest_release" not in out
+    # A failed lookup keeps the last known release; a 404 (no releases) drops it.
+    known = {"latest_release": {"tag": "v1", "date": "2025-01-01"}}
+    out = fetch("https://github.com/owner/repo", _RateLimitedReleases(), known)
+    assert out["latest_release"] == known["latest_release"]
+    out = fetch("https://github.com/owner/repo", _RecordingSession(), known)
+    assert "latest_release" not in out
 
 
 def test_partial_full_refresh_keeps_snapshot_date(tmp_path):

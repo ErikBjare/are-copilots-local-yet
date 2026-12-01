@@ -27,7 +27,7 @@ def _github_headers() -> dict:
     return h
 
 
-def fetch(link: str, s: requests.Session) -> dict:
+def fetch(link: str, s: requests.Session, old: dict | None = None) -> dict:
     if link.startswith("https://huggingface.co/"):
         repo_id = link[len("https://huggingface.co/") :]
         if not repo_id.startswith(("datasets/", "models/")):
@@ -64,8 +64,12 @@ def fetch(link: str, s: requests.Session) -> dict:
                 "tag": rj["tag_name"],
                 "date": rj["published_at"][:10],
             }
-        # latest_release is optional: a 404 (no releases) or a rate-limited / 5xx
-        # answer here must not throw away the repo fields already fetched.
+        elif rel.status_code != 404 and old and "latest_release" in old:
+            # Rate limited / 5xx: the release is unknown, not gone. Keep the last
+            # known one; only a 404 means the repo has no releases.
+            out["latest_release"] = old["latest_release"]
+        # latest_release is optional: a failed lookup here must not throw away
+        # the repo fields already fetched.
         return out
     raise ValueError(f"unknown link type: {link}")
 
@@ -111,7 +115,7 @@ def refresh(
     result = {k: v for k, v in meta.items() if k in all_links}
     for link in links:
         try:
-            fetched[link] = fetch(link, s)
+            fetched[link] = fetch(link, s, meta.get(link))
         except Exception as e:  # keep the last good record rather than losing it
             expected = link in pinned
             failures += not expected
