@@ -170,21 +170,21 @@ Models relevant for local Copilot-use. Ordered by most recent first.
 
 | Name                            | Size       | Languages   | :star:  | Released   | Notes   |
 | ------------------------------- | ---------- | ----------- | ------- | ---------- | ------- |
+| [gpt-oss](https://huggingface.co/openai/gpt-oss-120b) | 20/120B (MoE) | Many | 5587 | 2025-08 | OpenAI's open-weight models; designed for single-GPU local inference |
+| [Qwen3-Coder](https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct) | 480B (35B active) | Many | 1397 | 2025-07 |  |
+| [Devstral Small 2507](https://huggingface.co/mistralai/Devstral-Small-2507) | 24B | Many | 377 | 2025-07 | Mistral agentic coding model; runs on a single 24GB GPU |
+| [Deepseek R1](https://huggingface.co/deepseek-ai/DeepSeek-R1) | 671B | Many | 14501 | 2025-01 |  |
+| [Qwen 2.5 Coder](https://github.com/QwenLM/Qwen2.5-Coder) | 32b | 92 different languages | 16875 | 2024-11 |  |
+| [DeepSeek-Coder-V2](https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct) | 16/236B (MoE, 21B active) | 338 | 719 | 2024-06 |  |
+| [StarCoder2](https://huggingface.co/bigcode/starcoder2-15b) | 3/7/15B | 600+ | 684 | 2024-02 |  |
 | [Phind CodeLlama v2](https://huggingface.co/Phind/Phind-CodeLlama-34B-v2) | 34B | Many | 837 | 2023-08-27 |  |
 | [WizardCoder-Python](https://huggingface.co/WizardLM/WizardCoder-Python-34B-V1.0) | 7/13/34B | Python | 774 | 2023-08 |  |
 | [CodeLlama](https://github.com/facebookresearch/codellama) | 7/13/34B | Many | 16191 | 2023-08 |  |
-| [WizardCoder](https://huggingface.co/WizardLM/WizardCoder-15B-V1.0) | 15B | 80+ | 761 | 2023-06 | Fine-tuning of Starcoder |
 | [replit-glaive](https://huggingface.co/sahil2801/replit-code-instruct-glaive) | 3B | 1? | 88 | 2023-07 | Small model fine-tuned on high-quality data with impressive performance. |
+| [WizardCoder](https://huggingface.co/WizardLM/WizardCoder-15B-V1.0) | 15B | 80+ | 761 | 2023-06 | Fine-tuning of Starcoder |
 | [Starcoder](https://github.com/bigcode-project/starcoder) | 15B | 80+ | 7497 | 2023-05 |  |
 | [replit-v1-3b](https://huggingface.co/replit/replit-code-v1-3b) | 3B | 20+ | 748 | 2023-05 |  |
 | [SantaCoder](https://huggingface.co/bigcode/santacoder) | 1.1B | Python, Java, JavaScript | 337 | 2023-04 | Tiny model selectively trained on 3 languages from 'The Stack' |
-| [Qwen 2.5 Coder](https://github.com/QwenLM/Qwen2.5-Coder) | 32b | 92 different languages | 16875 | 2024-11 |  |
-| [Deepseek R1](https://huggingface.co/deepseek-ai/DeepSeek-R1) | 671B | Many | 14501 | 2025-01 |  |
-| [Qwen3-Coder](https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct) | 480B (35B active) | Many | 1397 | 2025-07 |  |
-| [Devstral Small 2507](https://huggingface.co/mistralai/Devstral-Small-2507) | 24B | Many | 377 | 2025-07 | Mistral agentic coding model; runs on a single 24GB GPU |
-| [DeepSeek-Coder-V2](https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct) | 16/236B (MoE, 21B active) | 338 | 719 | 2024-06 |  |
-| [StarCoder2](https://huggingface.co/bigcode/starcoder2-15b) | 3/7/15B | 600+ | 684 | 2024-02 |  |
-| [gpt-oss](https://huggingface.co/openai/gpt-oss-120b) | 20/120B (MoE) | Many | 5587 | 2025-08 | OpenAI's open-weight models; designed for single-GPU local inference |
 
 
 **Note:** due to the pace of new model releases, this section is doomed to be out of date.

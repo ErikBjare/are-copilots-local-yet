@@ -24,6 +24,11 @@ for cat, rows in tables.items():
         row["last_activity"] = (meta.get("pushed_at") or "")[:7]
         row["status"] = compute_status(cat, row, meta, as_of)
 
+# The README promises "most recent first"; sort here so the data file can be appended to
+# in any order. ISO prefixes ("2025-07" vs "2025-07-14") compare correctly as strings;
+# undated rows go last and ties keep file order (sorted is stable).
+tables["models"].sort(key=lambda r: r.get("released") or "", reverse=True)
+
 env = Environment(loader=FileSystemLoader(ROOT))
 template = env.get_template("README.md.in")
 rendered = template.render({k.replace("-", "_"): v for k, v in tables.items()})
