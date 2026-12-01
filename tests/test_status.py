@@ -150,3 +150,46 @@ def test_refresh_missing_only_fetches_new_links(tmp_path):
     # A partial fetch keeps the snapshot date, so it cannot age the other rows.
     assert meta["https://github.com/owner/new"]["fetched_at"] == old["fetched_at"]
     assert "https://github.com/owner/removed" not in meta
+
+
+class _RateLimitedReleases(_RecordingSession):
+    """Repo call succeeds, the optional releases call is rate limited."""
+
+    def get(self, url, headers=None, timeout=None):
+        if url.endswith("/releases/latest"):
+            self.calls.append((url, headers or {}))
+            r = _FakeResp({}, status=403)
+
+            def boom():
+                raise RuntimeError("403 rate limit")
+
+            r.raise_for_status = boom
+            return r
+        return super().get(url, headers, timeout)
+
+
+def test_releases_failure_keeps_repo_fields(tmp_path):
+    from refresh import fetch
+
+    out = fetch("https://github.com/owner/repo", _RateLimitedReleases())
+    assert out["stars"] == 1 and "latest_release" not in out
+
+
+def test_partial_full_refresh_keeps_snapshot_date(tmp_path):
+    import yaml
+
+    from refresh import refresh
+
+    old = {"stars": 7, "pushed_at": "2026-11-30", "fetched_at": "2026-01-01T00:00:00Z"}
+    data = {
+        "completion": [
+            {"link": "https://github.com/owner/ok"},
+            {"link": "https://github.com/dead/failed"},
+        ]
+    }
+    d, m = _write(tmp_path, data, {"https://github.com/dead/failed": old})
+    assert refresh(d, m, _DeadUpstreamSession()) == 1
+    meta = yaml.safe_load(m.read_text())
+    # One link succeeded, one failed: the date must not advance past the snapshot.
+    assert meta["https://github.com/owner/ok"]["fetched_at"] == "2026-01-01T00:00:00Z"
+    assert meta["https://github.com/dead/failed"] == old

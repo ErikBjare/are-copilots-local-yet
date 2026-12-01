@@ -64,8 +64,8 @@ def fetch(link: str, s: requests.Session) -> dict:
                 "tag": rj["tag_name"],
                 "date": rj["published_at"][:10],
             }
-        elif rel.status_code != 404:  # 404 just means no releases
-            rel.raise_for_status()
+        # latest_release is optional: a 404 (no releases) or a rate-limited / 5xx
+        # answer here must not throw away the repo fields already fetched.
         return out
     raise ValueError(f"unknown link type: {link}")
 
@@ -106,11 +106,12 @@ def refresh(
         stamps = [v["fetched_at"] for v in meta.values() if v.get("fetched_at")]
         now = max(stamps, default=now)
     failures = 0
+    fetched: dict[str, dict] = {}
     # Drop records for links no longer in data.yaml; keep the rest as fallback.
     result = {k: v for k, v in meta.items() if k in all_links}
     for link in links:
         try:
-            result[link] = merge(meta.get(link), fetch(link, s), now)
+            fetched[link] = fetch(link, s)
         except Exception as e:  # keep the last good record rather than losing it
             expected = link in pinned
             failures += not expected
@@ -119,6 +120,13 @@ def refresh(
                 + (" (hand-set status, not counted)" if expected else ""),
                 file=sys.stderr,
             )
+    if failures and not missing_only:
+        # Same rule as missing_only: rows that failed were not re-observed, so a
+        # partial full refresh must not move the date the README ages them against.
+        stamps = [v["fetched_at"] for v in meta.values() if v.get("fetched_at")]
+        now = max(stamps, default=now)
+    for link, new in fetched.items():
+        result[link] = merge(meta.get(link), new, now)
     meta_path.write_text(
         HEADER + yaml.safe_dump(result, sort_keys=True, default_flow_style=False)
     )
