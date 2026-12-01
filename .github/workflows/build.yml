@@ -5,6 +5,9 @@ on:
     branches:
       - master
 
+permissions:
+  contents: write
+
 jobs:
   readme:
     runs-on: ubuntu-latest
@@ -29,5 +32,7 @@ jobs:
           git config --global user.name 'GitHub Actions'
           git config --global user.email 'github-actions@example.com'
           git add .
+          # An unchanged render is the normal case; nothing to commit is not a failure.
+          git diff --cached --quiet && exit 0
           git commit -m "chore: automatically generated README.md"
           git push origin master
