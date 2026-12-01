@@ -57,21 +57,23 @@ Editor extensions used to complete code using LLMs:
 
 | Name          | Editor   | :star:  | Released | Notes     |
 | ------------- | -------- | ------- | -------- | --------- |
-| [GitHub Copilot](https://github.com/github/copilot.vim) | VSCode, vim | 9125 | 2021-6-29 | The GitHub Original, not local or open-source. |
-| [Cursor](https://github.com/getcursor/cursor) | VSCode | 27112 | 2023-3-14 | Fork of VSCode, not open-source |
-| [Fauxpilot](https://github.com/fauxpilot/fauxpilot) | VSCode | 14645 | 2022-9-3 | Early local PoC. Stale? |
-| [Tabby](https://github.com/TabbyML/tabby) | VSCode, vim, IntelliJ | 29074 | 2023-9-30 | Completes the cursor selection |
-| [turbopilot](https://github.com/ravenscroftj/turbopilot) | VSCode | 3818 | 2023-4-10 | Completions with FIM support, inspired by fauxpilot |
-| [HuggingFace-vscode](https://github.com/huggingface/huggingface-vscode) | VSCode | 1255 | 2023-6-19 | Fork of Tabnine, supports Starcoder |
-| [localpilot](https://github.com/danielgross/localpilot) | VSCode | 3369 | 2023-10-2 | Utility for easily hosting models locally, for use with official Copilot extension using custom API endpoint. |
-| [StarcoderEx](https://github.com/Lisoveliy/StarCoderEx) | VSCode | 101 | 2023-5-5 | Completes the cursor selection |
-| [WizardCoder-VSC](https://github.com/mzbac/wizardCoder-vsc) | VSCode | 145 | 2023-6-19 | PoC, article available |
+| [GitHub Copilot](https://github.com/github/copilot.vim) | VSCode, vim | 11729 | 2021-6-29 | The GitHub Original, not open-source. Local models (Ollama, BYOK) supported in VS Code chat. |
+| [Cursor](https://github.com/getcursor/cursor) | VSCode | 33371 | 2023-3-14 | Fork of VSCode, not open-source |
+| [Fauxpilot](https://github.com/fauxpilot/fauxpilot) | VSCode | 14639 | 2022-9-3 | Early local PoC. Stale? |
+| [Tabby](https://github.com/TabbyML/tabby) | VSCode, vim, IntelliJ | 33943 | 2023-9-30 | Completes the cursor selection |
+| [turbopilot](https://github.com/ravenscroftj/turbopilot) | VSCode | 3756 | 2023-4-10 | Completions with FIM support, inspired by fauxpilot |
+| [Llama Coder](https://github.com/ex3ndr/llama-coder) | VSCode | 2080 | 2023-11-21 | Uses Ollama |
+| [HuggingFace-vscode](https://github.com/huggingface/huggingface-vscode) | VSCode | 1315 | 2023-6-19 | Fork of Tabnine, supports Starcoder |
+| [localpilot](https://github.com/danielgross/localpilot) | VSCode | 3328 | 2023-10-2 | Utility for easily hosting models locally, for use with official Copilot extension using custom API endpoint. |
+| [StarcoderEx](https://github.com/Lisoveliy/StarCoderEx) | VSCode | 98 | 2023-5-5 | Completes the cursor selection |
+| [WizardCoder-VSC](https://github.com/mzbac/wizardCoder-vsc) | VSCode | 147 | 2023-6-19 | PoC, article available |
 | [KoboldAIConnect](https://github.com/Phiality-dot/KoboldAIConnect-VSCODE/) | VSCode |  | 2023-10-7 | Copilot clone using local KoboldAI backend |
-| [gen.nvim](https://github.com/David-Kunz/gen.nvim) | vim | 1323 | 2023-10-1 | Edit selection using custom prompts |
-| [uniteai](https://github.com/freckletonj/uniteai) | VSCode, emacs, lsp | 309 | 2023-8-27 |  |
-| [Privy](https://github.com/srikanth235/privy) | VSCode | 916 | 2024-1-8 | A privacy-first coding assistant. |
-| [twinny](https://github.com/rjmacarthy/twinny) | VSCode | 3279 | 2024-1-24 | The most no-nonsense locally hosted AI code completion plugin for VS Code |
-| [continue](https://github.com/continuedev/continue) |  | 21966 | 2023-5-24 | VSCode extension with chat, autocomplete, and actions. |
+| [gen.nvim](https://github.com/David-Kunz/gen.nvim) | vim | 1524 | 2023-10-1 | Edit selection using custom prompts |
+| [uniteai](https://github.com/freckletonj/uniteai) | VSCode, emacs, lsp | 337 | 2023-8-27 |  |
+| [Privy](https://github.com/srikanth235/privy) | VSCode | 991 | 2024-1-8 | A privacy-first coding assistant. |
+| [twinny](https://github.com/rjmacarthy/twinny) | VSCode | 3711 | 2024-1-24 | The most no-nonsense locally hosted AI code completion plugin for VS Code |
+| [continue](https://github.com/continuedev/continue) | VSCode, JetBrains | 36597 | 2023-5-24 | VSCode & JetBrains extension with chat, tab-autocomplete, and actions. |
+| [wingman](https://github.com/nvms/wingman) | VSCode | 70 | 2023-12-06 | Prompts. Presets. Modes. |
 
 
 ## 🛠️ Tools
@@ -80,14 +82,14 @@ Tools that try to generate projects/features from specification:
 
 | Name           | :star:  | Released  | Notes |
 | -------------- | ------- | --------- | ----- |
-| [gpt-engineer](https://github.com/AntonOsika/gpt-engineer) | 52940 | 2023-6-6 | Specify what you want it to build, the AI asks for clarification, and then builds it. |
-| [gpt-pilot](https://github.com/Pythagora-io/gpt-pilot) | 32250 | 2023-7-18 | Very similar to gpt-engineer |
-| [aider](https://github.com/paul-gauthier/aider) | 25618 | 2023-6-8 | AI pair programming in your terminal, works well with pre-existing, larger codebases |
+| [gpt-engineer](https://github.com/AntonOsika/gpt-engineer) | 54928 | 2023-6-6 | Specify what you want it to build, the AI asks for clarification, and then builds it. |
+| [gpt-pilot](https://github.com/Pythagora-io/gpt-pilot) | 33630 | 2023-7-18 | Very similar to gpt-engineer |
+| [aider](https://github.com/paul-gauthier/aider) | 50335 | 2023-6-8 | AI pair programming in your terminal, works well with pre-existing, larger codebases |
 | [rift](https://github.com/morph-labs/rift) | 3051 | 2023-6-20 | VSCode extension. Lets you write code by chatting, makes your IDE agentic, AI engineer that works alongside you. |
-| [mentat](https://github.com/biobootloader/mentat) | 2583 | 2023-7-25 | Mentat coordinates edits across multiple locations and files. |
-| [clippinator](https://github.com/ennucore/clippinator) | 364 | 2023-4-15 | Uses a team of agents to plan, write, debug, and test |
-| [Refact.AI](https://github.com/smallcloudai/refact) | 1660 | 2023-10-06 | Full self-hostable code completion, chat and training service, complete with VSCode extension. |
-| [LocalCompletion](https://github.com/lufixSch/LocalCompletion) | 27 | 2023-11-15 | Inline completion with support for any OpenAI compatible backend |
+| [mentat](https://github.com/biobootloader/mentat) | 2534 | 2023-7-25 | Mentat coordinates edits across multiple locations and files. |
+| [clippinator](https://github.com/ennucore/clippinator) | 411 | 2023-4-15 | Uses a team of agents to plan, write, debug, and test |
+| [Refact.AI](https://github.com/smallcloudai/refact) | 3529 | 2023-10-06 | Full self-hostable code completion, chat and training service, complete with VSCode extension. |
+| [LocalCompletion](https://github.com/lufixSch/LocalCompletion) | 30 | 2023-11-15 | Inline completion with support for any OpenAI compatible backend |
 
 
 ## 🗨️ Chat Interfaces
@@ -97,10 +99,10 @@ Similar to/inspired by ChatGPT's "Advanced Data Analysis" feature (previously "C
 
 | Name           | :star:  | Notes     |
 | -------------- | ------- | --------- |
-| [open-interpreter](https://github.com/KillianLucas/open-interpreter) | 57982 | open-source, locally running implementation of OpenAI's Code Interpreter |
-| [gptme](https://github.com/ErikBjare/gptme) | 3131 | Supporting open models. Developed by me, @ErikBjare |
-| [octogen](https://github.com/dbpunk-labs/octogen) | 256 | Local Code Interpreter executing in Docker environment. |
-| [terminal-x](https://github.com/davidfant/terminal-x) | 34 | Very early prototype that converts natural language into shell commands, unmaintained since Sept. 2021 |
+| [open-interpreter](https://github.com/KillianLucas/open-interpreter) | 69014 | open-source, locally running implementation of OpenAI's Code Interpreter |
+| [gptme](https://github.com/ErikBjare/gptme) | 4498 | Supporting open models. Developed by me, @ErikBjare |
+| [octogen](https://github.com/dbpunk-labs/octogen) | 279 | Local Code Interpreter executing in Docker environment. |
+| [terminal-x](https://github.com/davidfant/terminal-x) | 36 | Very early prototype that converts natural language into shell commands, unmaintained since Sept. 2021 |
 | [DODA](https://github.com/agentcasa/doda) | >50 | Electron based GUI for a local OpenAI Dev Assistant |
 
 
@@ -110,16 +112,16 @@ Models relevant for local Copilot-use. Ordered by most recent first.
 
 | Name                            | Size       | Languages   | :star:  | Released   | Notes   |
 | ------------------------------- | ---------- | ----------- | ------- | ---------- | ------- |
-| [Phind CodeLlama v2](https://huggingface.co/Phind/Phind-CodeLlama-34B-v2) | 34B | Many | 829 | 2023-8-27 |  |
-| [WizardCoder-Python](https://huggingface.co/WizardLM/WizardCoder-Python-34B-V1.0) | 7/13/34B | Python | 765 | 2023-8 |  |
-| [CodeLlama](https://github.com/facebookresearch/codellama) | 7/13/34B | Many | 16165 | 2023-8 |  |
-| [WizardCoder](https://huggingface.co/WizardLM/WizardCoder-15B-V1.0) | 15B | 80+ | 750 | 2023-6 | Fine-tuning of Starcoder |
+| [Phind CodeLlama v2](https://huggingface.co/Phind/Phind-CodeLlama-34B-v2) | 34B | Many | 837 | 2023-8-27 |  |
+| [WizardCoder-Python](https://huggingface.co/WizardLM/WizardCoder-Python-34B-V1.0) | 7/13/34B | Python | 774 | 2023-8 |  |
+| [CodeLlama](https://github.com/facebookresearch/codellama) | 7/13/34B | Many | 16190 | 2023-8 |  |
+| [WizardCoder](https://huggingface.co/WizardLM/WizardCoder-15B-V1.0) | 15B | 80+ | 761 | 2023-6 | Fine-tuning of Starcoder |
 | [replit-glaive](https://huggingface.co/sahil2801/replit-code-instruct-glaive) | 3B | 1? | 88 | 2023-7 | Small model fine-tuned on high-quality data with impressive performance. |
-| [Starcoder](https://github.com/bigcode-project/starcoder) | 15B | 80+ | 7351 | 2023-5 |  |
-| [replit-v1-3b](https://huggingface.co/replit/replit-code-v1-3b) | 3B | 20+ | 724 | 2023-5 |  |
-| [SantaCoder](https://huggingface.co/bigcode/santacoder) | 1.1B | Python, Java, JavaScript | 331 | 2023-4 | Tiny model selectively trained on 3 languages from 'The Stack' |
-| [Qwen 2.5 Coder](https://github.com/QwenLM/Qwen2.5-Coder) | 32b | 92 different languages | 3998 | 2024-11 |  |
-| [Deepseek R1](https://huggingface.co/deepseek-ai/DeepSeek-R1) | 671B | Many | 3052 | 2025-01 |  |
+| [Starcoder](https://github.com/bigcode-project/starcoder) | 15B | 80+ | 7497 | 2023-5 |  |
+| [replit-v1-3b](https://huggingface.co/replit/replit-code-v1-3b) | 3B | 20+ | 748 | 2023-5 |  |
+| [SantaCoder](https://huggingface.co/bigcode/santacoder) | 1.1B | Python, Java, JavaScript | 337 | 2023-4 | Tiny model selectively trained on 3 languages from 'The Stack' |
+| [Qwen 2.5 Coder](https://github.com/QwenLM/Qwen2.5-Coder) | 32b | 92 different languages | 16875 | 2024-11 |  |
+| [Deepseek R1](https://huggingface.co/deepseek-ai/DeepSeek-R1) | 671B | Many | 14500 | 2025-01 |  |
 
 
 **Note:** due to the pace of new model releases, this section is doomed to be out of date.
@@ -130,7 +132,7 @@ Datasets relevant for training models.
 
 | Name                            | Size       | Languages   | :star:  | Released   | Notes   |
 | ------------------------------- | ---------- | ----------- | ------- | ---------- | ------- |
-| [The Stack](https://huggingface.co/datasets/bigcode/the-stack) | 3TB/6TB | 358 | 760 | 2022-10 | Excludes weak-copyleft licenses (MPL, LGPL, EGL) since v1.1 |
+| [The Stack](https://huggingface.co/datasets/bigcode/the-stack) | 3TB/6TB | 358 | 1188 | 2022-10 | Excludes weak-copyleft licenses (MPL, LGPL, EGL) since v1.1 |
 
 
 ## Tools
@@ -139,7 +141,8 @@ Misc relevant useful tools.
 
 | Name                            | :star:  | Released   | Notes   |
 | ------------------------------- | ------- | ---------- | ------- |
-| [ollama](https://github.com/jmorganca/ollama) | 111009 | 2023-8-27 | Easily get up and running with large language models locally. |
+| [ollama](https://github.com/jmorganca/ollama) | 188738 | 2023-8-27 | Easily get up and running with large language models locally. |
+| [Clipboard Conqueror](https://github.com/aseichter2007/ClipboardConqueror) | 443 | 2023-12-29 | Copy-paste copilot alternative usable from any editor. No autocomplete, no integration; manual context management made easy. |
 
 
 ## Suggested setup
