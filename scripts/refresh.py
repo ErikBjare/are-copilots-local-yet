@@ -53,23 +53,27 @@ def fetch(link: str, s: requests.Session, old: dict | None = None) -> dict:
             "pushed_at": j["pushed_at"][:10],
             "archived": bool(j["archived"]),
         }
-        rel = s.get(
-            f"https://api.github.com/repos/{repo_id}/releases/latest",
-            headers=gh,
-            timeout=30,
-        )
-        if rel.status_code == 200:
+        # latest_release is optional: a failed lookup here (status or transport
+        # error) must not throw away the repo fields already fetched.
+        try:
+            rel = s.get(
+                f"https://api.github.com/repos/{repo_id}/releases/latest",
+                headers=gh,
+                timeout=30,
+            )
+            status = rel.status_code
+        except requests.RequestException:
+            status = None
+        if status == 200:
             rj = rel.json()
             out["latest_release"] = {
                 "tag": rj["tag_name"],
                 "date": rj["published_at"][:10],
             }
-        elif rel.status_code != 404 and old and "latest_release" in old:
-            # Rate limited / 5xx: the release is unknown, not gone. Keep the last
-            # known one; only a 404 means the repo has no releases.
+        elif status != 404 and old and "latest_release" in old:
+            # Rate limited / 5xx / timeout: the release is unknown, not gone. Keep
+            # the last known one; only a 404 means the repo has no releases.
             out["latest_release"] = old["latest_release"]
-        # latest_release is optional: a failed lookup here must not throw away
-        # the repo fields already fetched.
         return out
     raise ValueError(f"unknown link type: {link}")
 

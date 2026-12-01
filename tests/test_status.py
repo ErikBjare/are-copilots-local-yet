@@ -199,3 +199,23 @@ def test_partial_full_refresh_keeps_snapshot_date(tmp_path):
     # One link succeeded, one failed: the date must not advance past the snapshot.
     assert meta["https://github.com/owner/ok"]["fetched_at"] == "2026-01-01T00:00:00Z"
     assert meta["https://github.com/dead/failed"] == old
+
+
+class _TimedOutReleases(_RecordingSession):
+    """Repo call succeeds, the optional releases call times out."""
+
+    def get(self, url, headers=None, timeout=None):
+        if url.endswith("/releases/latest"):
+            import requests
+
+            raise requests.Timeout("read timed out")
+        return super().get(url, headers, timeout)
+
+
+def test_releases_timeout_keeps_repo_fields():
+    from refresh import fetch
+
+    known = {"latest_release": {"tag": "v1", "date": "2025-01-01"}}
+    out = fetch("https://github.com/owner/repo", _TimedOutReleases(), known)
+    assert out["stars"] == 1
+    assert out["latest_release"] == known["latest_release"]
