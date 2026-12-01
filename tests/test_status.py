@@ -84,3 +84,62 @@ def test_github_token_only_sent_to_github(monkeypatch):
     for url, headers in s.calls:
         has_token = headers.get("Authorization") == "Bearer secret"
         assert has_token == url.startswith("https://api.github.com/"), url
+
+
+class _DeadUpstreamSession(_RecordingSession):
+    """Every link under github.com/dead/ 404s."""
+
+    def get(self, url, headers=None, timeout=None):
+        if "/repos/dead/" in url:
+            self.calls.append((url, headers or {}))
+            raise RuntimeError("404 Not Found")
+        return super().get(url, headers, timeout)
+
+
+def _write(tmp_path, data, meta):
+    import yaml
+
+    d, m = tmp_path / "data.yaml", tmp_path / "metadata.yaml"
+    d.write_text(yaml.safe_dump(data))
+    m.write_text(yaml.safe_dump(meta))
+    return d, m
+
+
+def test_refresh_does_not_count_failures_on_hand_set_status(tmp_path):
+    from refresh import refresh
+
+    gone = {"link": "https://github.com/dead/gone", "status": "abandoned"}
+    d, m = _write(tmp_path, {"completion": [gone]}, {})
+    assert refresh(d, m, _DeadUpstreamSession()) == 0
+    gone.pop("status")
+    d, m = _write(tmp_path, {"completion": [gone]}, {})
+    assert refresh(d, m, _DeadUpstreamSession()) == 1
+
+
+def test_refresh_missing_only_fetches_new_links(tmp_path):
+    import yaml
+
+    from refresh import refresh
+
+    old = {"stars": 7, "fetched_at": "2026-01-01T00:00:00Z"}
+    data = {
+        "completion": [
+            {"link": "https://github.com/owner/known"},
+            {"link": "https://github.com/owner/new"},
+        ]
+    }
+    d, m = _write(
+        tmp_path,
+        data,
+        {"https://github.com/owner/known": old, "https://github.com/owner/removed": old},
+    )
+    s = _RecordingSession()
+    assert refresh(d, m, s, missing_only=True) == 0
+    assert {url for url, _ in s.calls} == {
+        "https://api.github.com/repos/owner/new",
+        "https://api.github.com/repos/owner/new/releases/latest",
+    }
+    meta = yaml.safe_load(m.read_text())
+    assert meta["https://github.com/owner/known"] == old
+    assert meta["https://github.com/owner/new"]["stars"] == 1
+    assert "https://github.com/owner/removed" not in meta

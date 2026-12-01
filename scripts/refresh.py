@@ -77,30 +77,53 @@ def merge(old: dict | None, new: dict, now: str) -> dict:
     return {**new, "fetched_at": now}
 
 
-def refresh(data_path: Path, meta_path: Path, s: requests.Session | None = None) -> int:
+def refresh(
+    data_path: Path,
+    meta_path: Path,
+    s: requests.Session | None = None,
+    missing_only: bool = False,
+) -> int:
+    """Fetch metadata and return the number of unexpected fetch failures.
+
+    A failure on an entry with a hand-set `status` is expected (that is how dead
+    upstreams are marked) and is not counted, so a non-zero result always means
+    something new broke. With missing_only, only links without a record are
+    fetched; CI uses this so entries added via the web UI get metadata.
+    """
     s = s or requests.Session()
     data = yaml.safe_load(data_path.read_text())
     meta = yaml.safe_load(meta_path.read_text()) if meta_path.exists() else {}
     meta = meta or {}
-    links = sorted({e["link"] for items in data.values() for e in items})
+    entries = [e for items in data.values() for e in items]
+    all_links = {e["link"] for e in entries}
+    pinned = {e["link"] for e in entries if e.get("status")}
+    links = sorted(all_links - meta.keys() if missing_only else all_links)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     failures = 0
-    result = {}
+    # Drop records for links no longer in data.yaml; keep the rest as fallback.
+    result = {k: v for k, v in meta.items() if k in all_links}
     for link in links:
         try:
             result[link] = merge(meta.get(link), fetch(link, s), now)
         except Exception as e:  # keep the last good record rather than losing it
-            failures += 1
-            print(f"WARN {link}: {e}", file=sys.stderr)
-            if link in meta:
-                result[link] = meta[link]
+            expected = link in pinned
+            failures += not expected
+            print(
+                f"{'note' if expected else 'WARN'} {link}: {e}"
+                + (" (hand-set status, not counted)" if expected else ""),
+                file=sys.stderr,
+            )
     meta_path.write_text(
         HEADER + yaml.safe_dump(result, sort_keys=True, default_flow_style=False)
     )
-    print(f"refreshed {len(links) - failures}/{len(links)} links")
+    print(f"fetched {len(links)} links, {failures} unexpected failures")
     return failures
 
 
 if __name__ == "__main__":
-    failures = refresh(ROOT / "data" / "data.yaml", ROOT / "data" / "metadata.yaml")
+    failures = refresh(
+        ROOT / "data" / "data.yaml",
+        ROOT / "data" / "metadata.yaml",
+        missing_only="--missing" in sys.argv[1:],
+    )
     sys.exit(1 if failures else 0)

@@ -328,6 +328,8 @@ models:
 
   - name: "replit-glaive"
     link: "https://huggingface.co/sahil2801/replit-code-instruct-glaive"
+    status: abandoned
+    status_note: "Model page no longer resolves (401 on 2026-12-01); link kept as history"
     released: "2023-07"
     size: "3B"
     languages: "1?"
