@@ -5,16 +5,19 @@ on:
     branches:
       - master
 
+permissions:
+  contents: write
+
 jobs:
   readme:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Setup Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v5
         with:
           python-version: '3.x'
 
@@ -29,5 +32,7 @@ jobs:
           git config --global user.name 'GitHub Actions'
           git config --global user.email 'github-actions@example.com'
           git add .
+          # An unchanged render is the normal case; nothing to commit is not a failure.
+          git diff --cached --quiet && exit 0
           git commit -m "chore: automatically generated README.md"
           git push origin master
