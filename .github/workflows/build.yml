@@ -24,6 +24,15 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # Entries added via the README's [edit] link have no metadata yet; fetch
+      # only those. A failed fetch must not block the render, so the README still
+      # ships (with an empty stars cell) and the failure shows as a warning.
+      - name: Fetch metadata for new entries
+        run: python3 scripts/refresh.py --missing
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Generate README
         run: make
 

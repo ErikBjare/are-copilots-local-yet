@@ -57,7 +57,7 @@ As an alternative, local Copilots enable:
 
 {% macro rows(items) %}| Name | Editors | :star: | Released | Notes |
 | ---- | ------- | ------ | -------- | ----- |
-{% for item in items %}| [{{ item.name }}{% if item.new %}NEW!{% endif %}]({{ item.link }}) | {{ (item.editors or []) | join(", ") }} | {{ item.stars or '' }} | {{ item.released or '' }} | {{ item.notes or '' }} |
+{% for item in items %}| [{{ item.name }}]({{ item.link }}) | {{ (item.editors or []) | join(", ") }} | {{ item.stars if item.stars is not none else '' }} | {{ item.released or '' }} | {{ item.notes or '' }} |
 {% endfor %}{% endmacro %}
 ## 🧩 Completion
 
@@ -106,7 +106,7 @@ Models relevant for local Copilot-use. Ordered by most recent first.
 
 | Name                            | Size       | Languages   | :star:  | Released   | Notes   |
 | ------------------------------- | ---------- | ----------- | ------- | ---------- | ------- |
-{% for item in models %}| [{{ item.name }}]({{ item.link }}) | {{ item.size or "" }} | {{ item.languages or "" }} | {{ item.stars or "" }} | {{ item.released or "" }} | {{ item.notes or "" }} |
+{% for item in models %}| [{{ item.name }}]({{ item.link }}) | {{ item.size or "" }} | {{ item.languages or "" }} | {{ item.stars if item.stars is not none else "" }} | {{ item.released or "" }} | {{ item.notes or "" }} |
 {% endfor %}
 
 **Note:** due to the pace of new model releases, this section is doomed to be out of date.
@@ -117,7 +117,7 @@ Datasets relevant for training models.
 
 | Name                            | Size       | Languages   | :star:  | Released   | Notes   |
 | ------------------------------- | ---------- | ----------- | ------- | ---------- | ------- |
-{% for item in datasets %}| [{{ item.name }}]({{ item.link }}) | {{ item.size or "" }} | {{ item.languages or "" }} | {{ item.stars or "" }} | {{ item.released or "" }} | {{ item.notes or "" }} |
+{% for item in datasets %}| [{{ item.name }}]({{ item.link }}) | {{ item.size or "" }} | {{ item.languages or "" }} | {{ item.stars if item.stars is not none else "" }} | {{ item.released or "" }} | {{ item.notes or "" }} |
 {% endfor %}
 
 ## Suggested setup

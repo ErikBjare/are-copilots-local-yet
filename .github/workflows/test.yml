@@ -1,0 +1,45 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate data and run tests
+        run: make check
+
+      # Data-only edits (the README's [edit] link) leave README.md stale on
+      # purpose: build.yml re-renders it on master. Only a PR that edits
+      # README.md itself must match the render, or the edit would be clobbered.
+      - name: README edits match the render
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --depth=1 origin "$BASE_REF"
+          if git diff --quiet FETCH_HEAD HEAD -- README.md; then
+            echo "README.md not edited by this PR; build.yml re-renders it on master."
+            exit 0
+          fi
+          python3 scripts/generate_readme.py
+          git diff --exit-code README.md
+        env:
+          BASE_REF: ${{ github.base_ref }}
