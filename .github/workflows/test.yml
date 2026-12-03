@@ -15,10 +15,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.x'
 
@@ -40,6 +40,33 @@ jobs:
             exit 0
           fi
           python3 scripts/generate_readme.py
-          git diff --exit-code README.md
+          if ! git diff --exit-code README.md; then
+            echo "::error file=README.md::README.md is generated. Drop your README.md changes and edit data/data.yaml instead."
+            exit 1
+          fi
+        env:
+          BASE_REF: ${{ github.base_ref }}
+
+      # For the reviewer: is this a plain data PR, and what does it change on the page?
+      - name: Summarize for review
+        if: always() && github.event_name == 'pull_request'
+        run: |
+          git fetch --depth=1 origin "$BASE_REF"
+          files=$(git diff --name-only FETCH_HEAD HEAD)
+          [ "$files" = "data/data.yaml" ] && data_only=yes || data_only=no
+          echo "data-only: $data_only" | tee -a "$GITHUB_STEP_SUMMARY"
+          git worktree add -q /tmp/base FETCH_HEAD
+          (cd /tmp/base && python3 scripts/generate_readme.py)
+          python3 scripts/generate_readme.py
+          {
+            echo
+            echo "README changes from this PR (stars of new entries are filled in after the merge):"
+            echo
+            echo '~~~~~~diff'
+            # diff exits 1 when files differ; the summary is limited to 1 MiB.
+            { diff -U0 /tmp/base/README.md README.md || true; } | head -c 200000
+            echo
+            echo '~~~~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
         env:
           BASE_REF: ${{ github.base_ref }}
