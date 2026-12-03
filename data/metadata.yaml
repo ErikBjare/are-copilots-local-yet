@@ -421,6 +421,16 @@ https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct:
   fetched_at: '2026-12-01T19:02:10Z'
   pushed_at: '2025-08-21'
   stars: 1397
+https://huggingface.co/Qwen/Qwen3.6-27B:
+  created: '2026-04-21'
+  fetched_at: '2026-12-01T19:02:59Z'
+  pushed_at: '2026-11-20'
+  stars: 2343
+https://huggingface.co/Qwen/Qwen3.6-35B-A3B:
+  created: '2026-04-15'
+  fetched_at: '2026-12-01T19:02:59Z'
+  pushed_at: '2026-11-07'
+  stars: 3182
 https://huggingface.co/WizardLM/WizardCoder-15B-V1.0:
   created: '2023-06-14'
   fetched_at: '2026-11-06T15:30:59Z'
@@ -461,6 +471,11 @@ https://huggingface.co/deepseek-ai/DeepSeek-R1:
   fetched_at: '2026-12-01T19:02:10Z'
   pushed_at: '2025-03-27'
   stars: 14501
+https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512:
+  created: '2025-11-28'
+  fetched_at: '2026-12-01T19:02:59Z'
+  pushed_at: '2026-11-24'
+  stars: 690
 https://huggingface.co/mistralai/Devstral-Small-2507:
   created: '2025-07-04'
   fetched_at: '2026-11-06T15:54:32Z'
