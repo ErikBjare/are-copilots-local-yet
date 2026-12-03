@@ -382,7 +382,7 @@ models:
   - name: "DeepSeek-Coder-V2"
     link: "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct"
     released: "2024-06"
-    size: "16/236B (MoE, 21B active)"
+    size: "16/236B (MoE, 2.4/21B active)"
     languages: "338"
 
   - name: "StarCoder2"
