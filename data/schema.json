@@ -27,7 +27,7 @@
         },
         "open_source": {"type": "boolean"},
         "status": {"enum": ["active", "maintained-slowly", "abandoned", "archived", "superseded"], "description": "Optional override of the computed status; requires status_note"},
-        "status_note": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[^|\\n]*$", "description": "Shown next to the notes of inactive entries; no pipes or newlines"},
+        "status_note": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[^|\\n]*$", "description": "Shown alongside category notes and in History for all entries; no pipes or newlines"},
         "superseded_by": {"type": "string", "description": "Must be the name of another entry"},
         "notes": {"type": "string", "maxLength": 200, "pattern": "^[^|\\n]*$", "description": "Short, no pipes or newlines (they break the table)"},
         "links": {

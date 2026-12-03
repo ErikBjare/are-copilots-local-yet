@@ -69,6 +69,38 @@ def test_status_note_explains_inactive_rows():
     assert "| 404 |" in render(DATA, META)
 
 
+def test_status_context_survives_every_table():
+    data = {
+        "completion": [
+            entry("live", notes="Completion tool", status_note="Moved to a new repo"),
+            entry("dead", status_note="Warning: compromised releases"),
+            entry("retired", superseded_by="live"),
+        ],
+        "models": [
+            entry("new", notes="Local model", status_note="New model location"),
+            entry("old", superseded_by="new"),
+        ],
+        "datasets": [entry("older", superseded_by="new")],
+    }
+    main, history = render(data, META).split("\n## 📜 History\n")
+    for name, note in [
+        ("live", "Completion tool — Moved to a new repo"),
+        ("new", "Local model — New model location"),
+    ]:
+        row = next(line for line in main.splitlines() if f"[{name}]" in line)
+        assert note in row
+    for name, successor in [("retired", "live"), ("old", "new"), ("older", "new")]:
+        row = next(line for line in main.splitlines() if f"[{name}]" in line)
+        assert f"superseded by {successor}" in row
+    for name, note in [
+        ("live", "Moved to a new repo"),
+        ("dead", "Warning: compromised releases"),
+        ("new", "New model location"),
+    ]:
+        row = next(line for line in history.splitlines() if f"[{name}]" in line)
+        assert note in row
+
+
 def test_real_readme_structure():
     data, meta = real()
     assert set(data) <= set(SECTIONS)

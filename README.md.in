@@ -66,12 +66,13 @@ Tools are sorted by stars. 🐌 means no push in 4-12 months. Projects that are 
 {% macro name(item) %}[{{ item.name }}]({{ item.link }}){% if item.status == "maintained-slowly" %} 🐌{% endif %}{% endmacro %}
 {% macro stars(item) %}{{ item.stars if item.stars is not none else "" }}{% endmacro %}
 {% macro why(item) %}{{ [item.notes, item.status_note] | select | join(" — ") }}{% endmacro %}
+{% macro status(item) %}{{ item.status or "" }}{% if item.superseded_by %} by {{ item.superseded_by }}{% endif %}{% endmacro %}
 {% macro tools(key) %}
 {% if active[key] %}
 | Name | Editors | :star: | Released | Last activity | Notes |
 | ---- | ------- | ------ | -------- | ------------- | ----- |
 {% for item in active[key] %}
-| {{ name(item) }} | {{ (item.editors or []) | join(", ") }} | {{ stars(item) }} | {{ item.since_label }} | {{ item.last_activity }} | {{ item.notes or "" }} |
+| {{ name(item) }} | {{ (item.editors or []) | join(", ") }} | {{ stars(item) }} | {{ item.since_label }} | {{ item.last_activity }} | {{ why(item) }} |
 {% endfor %}
 {% else %}
 *None active.*
@@ -84,7 +85,7 @@ Tools are sorted by stars. 🐌 means no push in 4-12 months. Projects that are 
 | Name | Status | :star: | Released | Last activity | Notes |
 | ---- | ------ | ------ | -------- | ------------- | ----- |
 {% for item in inactive[key] %}
-| {{ name(item) }} | {{ item.status }} | {{ stars(item) }} | {{ item.since_label }} | {{ item.last_activity }} | {{ why(item) }} |
+| {{ name(item) }} | {{ status(item) }} | {{ stars(item) }} | {{ item.since_label }} | {{ item.last_activity }} | {{ why(item) }} |
 {% endfor %}
 
 </details>
@@ -94,7 +95,7 @@ Tools are sorted by stars. 🐌 means no push in 4-12 months. Projects that are 
 | Name | Size | Languages | :star: | Released | Notes |
 | ---- | ---- | --------- | ------ | -------- | ----- |
 {% for item in active[key] %}
-| {{ name(item) }} | {{ item.size or "" }} | {{ item.languages or "" }} | {{ stars(item) }} | {{ item.since_label }} | {{ item.notes or "" }} |
+| {{ name(item) }} | {{ item.size or "" }} | {{ item.languages or "" }} | {{ stars(item) }} | {{ item.since_label }} | {{ why(item) }} |
 {% endfor %}
 {% if inactive[key] %}
 
@@ -104,7 +105,7 @@ Tools are sorted by stars. 🐌 means no push in 4-12 months. Projects that are 
 | Name | Status | Size | Languages | :star: | Released | Notes |
 | ---- | ------ | ---- | --------- | ------ | -------- | ----- |
 {% for item in inactive[key] %}
-| {{ name(item) }} | {{ item.status }} | {{ item.size or "" }} | {{ item.languages or "" }} | {{ stars(item) }} | {{ item.since_label }} | {{ why(item) }} |
+| {{ name(item) }} | {{ status(item) }} | {{ item.size or "" }} | {{ item.languages or "" }} | {{ stars(item) }} | {{ item.since_label }} | {{ why(item) }} |
 {% endfor %}
 
 </details>
@@ -176,10 +177,10 @@ Datasets relevant for training models.
 
 Every entry in this list, oldest first. `~` marks a repository creation date, used when the first release is unknown.
 
-| Released | Name | Category | Status | Last activity |
-| -------- | ---- | -------- | ------ | ------------- |
+| Released | Name | Category | Status | Last activity | Status note |
+| -------- | ---- | -------- | ------ | ------------- | ----------- |
 {% for item in history %}
-| {{ item.since_label }} | [{{ item.name }}]({{ item.link }}) | {{ item.category }} | {{ item.status or "" }}{% if item.superseded_by %} by {{ item.superseded_by }}{% endif %} | {{ item.last_activity }} |
+| {{ item.since_label }} | [{{ item.name }}]({{ item.link }}) | {{ item.category }} | {{ status(item) }} | {{ item.last_activity }} | {{ item.status_note or "" }} |
 {% endfor %}
 
 This list was [announced on Twitter][announce] in July 2023.
