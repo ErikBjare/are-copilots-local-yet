@@ -9,9 +9,10 @@ on:
 
 permissions: {}
 
-# Shared with build.yml: both push to master.
+# Shared with build.yml: serialize writes without dropping a pending refresh.
 concurrency:
   group: readme-push
+  queue: max
 
 jobs:
   refresh:

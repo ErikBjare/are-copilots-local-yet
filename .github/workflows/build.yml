@@ -8,9 +8,10 @@ on:
 permissions:
   contents: write
 
-# Shared with refresh.yml: both push to master.
+# Shared with refresh.yml: serialize writes without dropping a pending refresh.
 concurrency:
   group: readme-push
+  queue: max
 
 jobs:
   readme:
