@@ -30,6 +30,8 @@ def test_delayed_pr_uses_tested_base(tmp_path):
     subprocess.run(["git", "clone", "--quiet", str(ROOT), str(source)], check=True)
     git(source, "config", "user.name", "Bob")
     git(source, "config", "user.email", "bob@superuserlabs.org")
+    git(source, "config", "commit.gpgsign", "false")
+    git(source, "config", "merge.gpgsign", "false")
     git(source, "checkout", "-B", "base-tip")
     git(source, "checkout", "-b", "data-edit")
     data_path = source / "data/data.yaml"
