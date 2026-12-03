@@ -3,15 +3,15 @@
 Hey, you!
 Are you reading this in the generated README.md? Then you're in the wrong place!
 
-The template and data used to generate the README is in `README.md.in` and `data.json`, respectively.
+The template is `README.md.in` and the data is in `data/data.yaml`.
 
-The README.md is generated using the following command: python3 generate_readme.py
+The README.md is generated using the following command: make
 
 -->
 
 # 🛠️ Are Copilots Local Yet?
 
-Current trends and state of the art for using open & local LLM models as copilots to complete code, generate projects, act as shell assistants, automatically fix bugs, and more.
+Current trends and state of the art for using open & local LLM models as copilots to complete code, generate projects, act as shell assistants, automatically fix bugs, and more. Also a history: nothing is removed for being old.
 
 📝 *Help keep this list relevant and up-to-date by [making edits][edit]!*
 
@@ -37,119 +37,152 @@ Current trends and state of the art for using open & local LLM models as copilot
 
 ## 📋 Summary
 
-Local Copilots are now fully functional, although with output quality still not on par with those offered by cloud-based services like GitHub Copilot.
+**Yes, if you pick your hardware and expectations.** *(Written December 2026.)*
 
-This document is a curated list of local Copilots, shell assistants, and related projects. It is intended to be a resource for those interested in a survey of the existing tools, and to help developers discover the state of the art for projects like these.
+- **The tools are ready.** Completion, chat and full coding agents all run against a local model, and most open-source agents treat Ollama, llama.cpp or any OpenAI-compatible server as just another provider. Even the original went local: [VS Code chat accepts local models][vscode-byok].
+- **The models are useful.** Open-weight models around 24-36B parameters can drive an agent on a single high-end consumer GPU or a Mac with enough memory. Small fill-in-the-middle models give fast completion on much less.
+- **The gap is still there.** The strongest open-weight models need server-class memory, and cloud models keep a lead on long, open-ended tasks.
+
+The other lesson of these years is churn. Of the {{ n_tools }} tools tracked here, {{ n_status["active"] }} are active, {{ n_status["maintained-slowly"] }} are slow-moving, {{ n_status["abandoned"] }} are abandoned, {{ n_status["archived"] }} are archived{% if n_status["superseded"] %} and {{ n_status["superseded"] }} are superseded{% endif %} (stars and activity as of {{ as_of }}).
+
+[vscode-byok]: https://code.visualstudio.com/docs/agent-customization/model-providers
 
 ## 📚 Background
 
-In 2021, GitHub released Copilot which quickly became popular among devs. Since then, with the flurry of AI developments around LLMs, local models that can run on consumer machines have become available, and it has seemed only a matter of time before Copilot will go local.
+In 2021, GitHub released Copilot, which quickly became popular among devs. It was closed and cloud-hosted, and once LLMs that run on consumer machines became available it seemed only a matter of time before Copilot would go local. This list started in 2023 to track that.
 
-Many perceived limitations of GitHub's Copilot are related to its closed and cloud-hosted nature.
-
-As an alternative, local Copilots enable:
+What going local gets you:
 
 - 🌐 Offline & private use
-- ⚡ Improved responsiveness
-- 📚 Better project/context awareness
+- ⚡ No network latency, rate limits or per-token bill
 - 🎯 The ability to run models specialized for a particular language/task
-- 🔒 [Constraining the LLM output](https://twitter.com/ErikBjare/status/1656731582001020928) to fit a particular format/syntax.
+- 🔒 [Constraining the LLM output](https://twitter.com/ErikBjare/status/1656731582001020928) to fit a particular format/syntax
+- 🧊 A model that doesn't change or disappear under you
 
-{% macro rows(items) %}| Name | Editors | :star: | Released | Notes |
-| ---- | ------- | ------ | -------- | ----- |
-{% for item in items %}| [{{ item.name }}]({{ item.link }}) | {{ (item.editors or []) | join(", ") }} | {{ item.stars if item.stars is not none else '' }} | {{ item.released or '' }} | {{ item.notes or '' }} |
-{% endfor %}{% endmacro %}
+## How to read the tables
+
+Tools are sorted by stars. 🐌 means no push in 4-12 months. Projects that are archived, superseded or without a push for 12 months are folded away under each table, and everything is in the [History](#-history). Activity is the latest push to the repository.
+
+{% macro name(item) %}[{{ item.name }}]({{ item.link }}){% if item.status == "maintained-slowly" %} 🐌{% endif %}{% endmacro %}
+{% macro stars(item) %}{{ item.stars if item.stars is not none else "" }}{% endmacro %}
+{% macro why(item) %}{{ [item.notes, item.status_note] | select | join(" — ") }}{% endmacro %}
+{% macro tools(key) %}
+{% if active[key] %}
+| Name | Editors | :star: | Released | Last activity | Notes |
+| ---- | ------- | ------ | -------- | ------------- | ----- |
+{% for item in active[key] %}
+| {{ name(item) }} | {{ (item.editors or []) | join(", ") }} | {{ stars(item) }} | {{ item.since_label }} | {{ item.last_activity }} | {{ item.notes or "" }} |
+{% endfor %}
+{% else %}
+*None active.*
+{% endif %}
+{% if inactive[key] %}
+
+<details>
+<summary>{{ inactive[key] | length }} inactive</summary>
+
+| Name | Status | :star: | Released | Last activity | Notes |
+| ---- | ------ | ------ | -------- | ------------- | ----- |
+{% for item in inactive[key] %}
+| {{ name(item) }} | {{ item.status }} | {{ stars(item) }} | {{ item.since_label }} | {{ item.last_activity }} | {{ why(item) }} |
+{% endfor %}
+
+</details>
+{% endif %}
+{% endmacro %}
+{% macro weights(key) %}
+| Name | Size | Languages | :star: | Released | Notes |
+| ---- | ---- | --------- | ------ | -------- | ----- |
+{% for item in active[key] %}
+| {{ name(item) }} | {{ item.size or "" }} | {{ item.languages or "" }} | {{ stars(item) }} | {{ item.since_label }} | {{ item.notes or "" }} |
+{% endfor %}
+{% if inactive[key] %}
+
+<details>
+<summary>{{ inactive[key] | length }} inactive</summary>
+
+| Name | Status | Size | Languages | :star: | Released | Notes |
+| ---- | ------ | ---- | --------- | ------ | -------- | ----- |
+{% for item in inactive[key] %}
+| {{ name(item) }} | {{ item.status }} | {{ item.size or "" }} | {{ item.languages or "" }} | {{ stars(item) }} | {{ item.since_label }} | {{ why(item) }} |
+{% endfor %}
+
+</details>
+{% endif %}
+{% endmacro %}
 ## 🧩 Completion
 
-Editor extensions and servers that complete code using LLMs:
+Editor extensions and servers that complete code using LLMs.
 
-{{ rows(completion) }}
+{{ tools("completion") }}
 ## 💬 Editor Agents
 
-Chat and agent extensions inside your editor:
+Chat and agent extensions inside your editor.
 
-{{ rows(editor_agent) }}
-## 🖥️ IDEs
+{{ tools("editor_agent") }}
+## 💻 IDEs
 
-Editors with built-in LLM support:
+Editors with built-in LLM support.
 
-{{ rows(ide) }}
-## ⌨️ CLI Agents
+{{ tools("ide") }}
+## 🐚 CLI Agents
 
-Terminal-based coding agents:
+Terminal-based coding agents.
 
-{{ rows(cli_agent) }}
-## 🛠️ Autonomous
+{{ tools("cli_agent") }}
+## 🏭 Autonomous
 
-Tools that try to generate projects/features from specification:
+Tools that try to generate projects/features from specification.
 
-{{ rows(autonomous) }}
-## 🗨️ Chat Interfaces
+{{ tools("autonomous") }}
+## 💭 Chat Interfaces
 
 Chat interfaces with shell/REPL/notebook access.
 Similar to/inspired by ChatGPT's "Advanced Data Analysis" feature (previously "Code Interpreter").
 
-{{ rows(chat) }}
-## ⚙️ Runtimes
+{{ tools("chat") }}
+## 🔌 Runtimes
 
-Local model servers:
+Local model servers.
 
-{{ rows(runtime) }}
+{{ tools("runtime") }}
 ## 🧰 Other
 
-Misc relevant useful tools:
+Misc relevant useful tools.
 
-{{ rows(other) }}
+{{ tools("other") }}
 ## 🤖 Models
 
-Models relevant for local Copilot-use. Ordered by most recent first.
+Open-weight models relevant for local Copilot-use, most recent first.
 
-| Name                            | Size       | Languages   | :star:  | Released   | Notes   |
-| ------------------------------- | ---------- | ----------- | ------- | ---------- | ------- |
-{% for item in models %}| [{{ item.name }}]({{ item.link }}) | {{ item.size or "" }} | {{ item.languages or "" }} | {{ item.stars if item.stars is not none else "" }} | {{ item.released or "" }} | {{ item.notes or "" }} |
-{% endfor %}
-
+{{ weights("models") }}
 **Note:** due to the pace of new model releases, this section is doomed to be out of date.
 
-## 📚 Datasets
+## 📦 Datasets
 
 Datasets relevant for training models.
 
-| Name                            | Size       | Languages   | :star:  | Released   | Notes   |
-| ------------------------------- | ---------- | ----------- | ------- | ---------- | ------- |
-{% for item in datasets %}| [{{ item.name }}]({{ item.link }}) | {{ item.size or "" }} | {{ item.languages or "" }} | {{ item.stars if item.stars is not none else "" }} | {{ item.released or "" }} | {{ item.notes or "" }} |
+{{ weights("datasets") }}
+## 🚀 Suggested Setup
+
+*December 2026. One way to get going; any of the tools above will do.*
+
+1. **Runtime**: install [Ollama](https://ollama.com/) and pull a model that fits your memory, e.g. `ollama pull qwen3.6`.
+2. **Chat/agent in the editor**: in VS Code, install the [Ollama extension](https://docs.ollama.com/integrations/vscode) and pick your model in Chat.
+3. **Agent in the terminal**: point any of the [CLI agents](#-cli-agents) at it, e.g. `codex --oss`.
+4. **Completion**: install [llama.vscode](https://github.com/ggml-org/llama.vscode), which sets up llama.cpp and picks a small fill-in-the-middle model for your VRAM.
+
+## 📜 History
+
+Every entry in this list, oldest first. `~` marks a repository creation date, used when the first release is unknown.
+
+| Released | Name | Category | Status | Last activity |
+| -------- | ---- | -------- | ------ | ------------- |
+{% for item in history %}
+| {{ item.since_label }} | [{{ item.name }}]({{ item.link }}) | {{ item.category }} | {{ item.status or "" }}{% if item.superseded_by %} by {{ item.superseded_by }}{% endif %} | {{ item.last_activity }} |
 {% endfor %}
 
-## Suggested setup
-
-As you can see above there are many options for models and editor extensions. If you use VS Code or JetBrains and want to get started straight away you can use the following setup:
-
-1. Install [LM Studio](https://lmstudio.ai/).
-2. Install [Continue.dev](https://www.continue.dev/) extension.
-3. Download one or several models in LM Studio. As of January 2025, Qwen 2.5 Coder is a good choice for autocomplete and Deepseek R1 is a good choice for chat. Depending on your hardware you'll have to experiment with which model size and quantization level gives you sufficient speed. For example on a Macbook Pro M2 with 32GB RAM, `Qwen2.5-Coder-7B-Instruct-Q4_K_M` works well for autocomplete and `DeepSeek-R1-Distill-Qwen-14B-Q4_0` works well for chat.
-4. Go to the Developer tab in LM Studio and start the server.
-5. Configure Continue.dev extension with by adding your selected models. For example:
-    ```json
-    {
-        "models": [
-            {
-            "apiBase": "http://localhost:1234/v1/",
-            "title": "Deepseek R1",
-            "model": "bartowski/deepseek-r1-distill-qwen-14b",
-            "provider": "lmstudio"
-            }
-        ],
-        "tabAutocompleteModel": {
-            "provider": "lmstudio",
-            "apiBase": "http://localhost:1234/v1/",
-            "title": "Qwen 2.5 Coder",
-            "model": "qwen2.5-coder-7b-instruct"
-        },
-    }
-
-## 📰 History
-
-- 🐦 [Tweet announcing this repo][announce]
+This list was [announced on Twitter][announce] in July 2023.
 
 [announce]: https://twitter.com/ErikBjare/status/1681616666600394753
 
