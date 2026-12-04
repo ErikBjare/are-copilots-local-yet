@@ -13,7 +13,7 @@ completion:
     link: "https://github.com/fauxpilot/fauxpilot"
     released: "2022-09-03"
     editors: [vscode]
-    notes: "Early local PoC. Stale?"
+    notes: "Early local PoC"
 
   - name: "Tabby"
     link: "https://github.com/TabbyML/tabby"
@@ -83,6 +83,8 @@ editor-agent:
   - name: "continue"
     link: "https://github.com/continuedev/continue"
     released: "2023-05-24"
+    status: archived
+    status_note: "Final 2.0.0 released; README says no longer maintained and read-only (checked 2026-12-03)."
     editors: [vscode, jetbrains]
     notes: "VSCode & JetBrains extension with chat, tab-autocomplete, and actions."
 
@@ -120,6 +122,7 @@ editor-agent:
     link: "https://github.com/smallcloudai/refact"
     released: "2023-10-06"
     notes: "Full self-hostable code completion, chat and training service, complete with VSCode extension."
+    status_note: "Development moved to JegernOUTT/refact."
 
   - name: "Cline"
     link: "https://github.com/cline/cline"
@@ -156,12 +159,14 @@ ide:
   - name: "Cursor"
     link: "https://github.com/cursor/cursor"
     released: "2023-03-14"
+    status: active
+    status_note: "Closed source; the repository is only an issue tracker, so its push date says nothing."
     editors: [vscode]
     notes: "Fork of VSCode, not open-source"
 
   - name: "Zed"
     link: "https://github.com/zed-industries/zed"
-    released: "2021-02-20"
+    released: "2023-03-15"
     editors: [zed]
     notes: "Native editor with Ollama/LM Studio providers and an agent panel"
 
@@ -214,7 +219,7 @@ cli-agent:
 
   - name: "Plandex"
     link: "https://github.com/plandex-ai/plandex"
-    released: "2023-10-24"
+    released: "2024-03-14"
     notes: "Plan-then-execute terminal agent aimed at large, real-world tasks"
 
 
@@ -227,6 +232,8 @@ autonomous:
   - name: "gpt-pilot"
     link: "https://github.com/Pythagora-io/gpt-pilot"
     released: "2023-07-18"
+    status: abandoned
+    status_note: "Unmaintained. Shipped a credential stealer from 2025-08 to 2026-06: read the notice in its README before running."
     notes: "Very similar to gpt-engineer"
 
   - name: "clippinator"
@@ -283,7 +290,7 @@ runtime:
 
   - name: "vLLM"
     link: "https://github.com/vllm-project/vllm"
-    released: "2023-02-09"
+    released: "2023-06-20"
     notes: "High-throughput serving engine for open-weight models"
 
 
@@ -336,6 +343,7 @@ models:
     notes: "Small model fine-tuned on high-quality data with impressive performance."
 
   - name: "Starcoder"
+    superseded_by: "StarCoder2"
     link: "https://github.com/bigcode-project/starcoder"
     released: "2023-05"
     size: "15B"
@@ -398,9 +406,28 @@ models:
     languages: "Many"
     notes: "OpenAI's open-weight models; designed for single-GPU local inference"
 
+  - name: "Devstral Small 2"
+    link: "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512"
+    released: "2025-12"
+    size: "24B"
+    languages: "Many"
+
+  - name: "Qwen3.6 27B"
+    link: "https://huggingface.co/Qwen/Qwen3.6-27B"
+    released: "2026-04"
+    size: "27B"
+    languages: "Many"
+
+  - name: "Qwen3.6 35B-A3B"
+    link: "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+    released: "2026-04"
+    size: "35B (MoE, 3B active)"
+    languages: "Many"
+
 
 datasets:
   - name: "The Stack"
+    superseded_by: "The Stack v2"
     link: "https://huggingface.co/datasets/bigcode/the-stack"
     released: "2022-10"
     size: "3TB/6TB"
