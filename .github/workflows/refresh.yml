@@ -1,0 +1,67 @@
+name: Refresh
+
+# Weekly: update stars and activity, recompute status, re-render the README.
+# Commits only when something changed.
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+# Shared with build.yml: serialize writes without dropping a pending refresh.
+concurrency:
+  group: readme-push
+  queue: max
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    # Forks inherit the schedule; only the upstream list refreshes itself.
+    if: github.event_name != 'schedule' || github.repository == 'ErikBjare/are-copilots-local-yet'
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          ref: master
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Fails on a link that newly broke. The records that did refresh are still
+      # worth committing, so the failure is re-raised at the end.
+      - name: Refresh metadata
+        id: refresh
+        run: python3 scripts/refresh.py
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate data and run tests
+        run: make check
+
+      - name: Generate README
+        run: python3 scripts/generate_readme.py
+
+      - name: Commit and push changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/metadata.yaml README.md
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: weekly refresh of stars, activity and status"
+          git push origin HEAD:master
+
+      - name: Report links that failed to refresh
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "::error::Some links failed to refresh, see the 'Refresh metadata' step. Fix the link in data/data.yaml, or give the entry a status and status_note."
+          exit 1

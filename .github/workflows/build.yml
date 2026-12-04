@@ -8,16 +8,24 @@ on:
 permissions:
   contents: write
 
+# Shared with refresh.yml: serialize writes without dropping a pending refresh.
+concurrency:
+  group: readme-push
+  queue: max
+
 jobs:
   readme:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
+        with:
+          # Not the triggering commit: an earlier queued run may have pushed since.
+          ref: master
 
       - name: Setup Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v7
         with:
           python-version: '3.x'
 
