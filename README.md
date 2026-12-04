@@ -175,7 +175,7 @@ Models relevant for local Copilot-use. Ordered by most recent first.
 | [Devstral Small 2507](https://huggingface.co/mistralai/Devstral-Small-2507) | 24B | Many | 377 | 2025-07 | Mistral agentic coding model; runs on a single 24GB GPU |
 | [Deepseek R1](https://huggingface.co/deepseek-ai/DeepSeek-R1) | 671B | Many | 14501 | 2025-01 |  |
 | [Qwen 2.5 Coder](https://github.com/QwenLM/Qwen2.5-Coder) | 32b | 92 different languages | 16875 | 2024-11 |  |
-| [DeepSeek-Coder-V2](https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct) | 16/236B (MoE, 21B active) | 338 | 719 | 2024-06 |  |
+| [DeepSeek-Coder-V2](https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct) | 16/236B (MoE, 2.4/21B active) | 338 | 719 | 2024-06 |  |
 | [StarCoder2](https://huggingface.co/bigcode/starcoder2-15b) | 3/7/15B | 600+ | 684 | 2024-02 |  |
 | [Phind CodeLlama v2](https://huggingface.co/Phind/Phind-CodeLlama-34B-v2) | 34B | Many | 837 | 2023-08-27 |  |
 | [WizardCoder-Python](https://huggingface.co/WizardLM/WizardCoder-Python-34B-V1.0) | 7/13/34B | Python | 774 | 2023-08 |  |
