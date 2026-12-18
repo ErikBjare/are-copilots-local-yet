@@ -58,7 +58,11 @@ def validate(
                 f"{where}: superseded_by {e['superseded_by']!r} is not an entry name"
             )
         if "released" in e:
-            floor = date_floor(e["released"])
+            try:
+                floor = date_floor(e["released"])
+            except ValueError:  # the schema checks the format, not the calendar
+                errors.append(f"{where}: released {e['released']} is not a real date")
+                continue
             if floor > today:
                 errors.append(f"{where}: released {e['released']} is in the future")
             created = (metadata.get(e["link"]) or {}).get("created")
