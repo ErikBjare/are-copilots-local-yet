@@ -43,7 +43,7 @@ Current trends and state of the art for using open & local LLM models as copilot
 - **The models are useful.** Open-weight models around 24-36B parameters can drive an agent on a single high-end consumer GPU or a Mac with enough memory. Small fill-in-the-middle models give fast completion on much less.
 - **The gap is still there.** The strongest open-weight models need server-class memory, and cloud models keep a lead on long, open-ended tasks.
 
-The other lesson of these years is churn. Of the 51 tools tracked here, 24 are active, 2 are slow-moving, 16 are abandoned, 9 are archived (stars and activity as of 2026-12-21).
+The other lesson of these years is churn. Of the 51 tools tracked here, 24 are active, 2 are slow-moving, 16 are abandoned, 9 are archived (stars and activity as of 2026-12-28).
 
 [vscode-byok]: https://code.visualstudio.com/docs/agent-customization/model-providers
 
@@ -70,8 +70,8 @@ Editor extensions and servers that complete code using LLMs.
 | Name | Editors | :star: | Released | Last activity | Notes |
 | ---- | ------- | ------ | -------- | ------------- | ----- |
 | [GitHub Copilot](https://github.com/github/copilot.vim) 🐌 | vscode, vim | 11735 | 2021-06 | 2026-08 | The GitHub Original, not open-source. Local models (Ollama, BYOK) supported in VS Code chat. |
-| [twinny](https://github.com/rjmacarthy/twinny) | vscode | 3733 | 2024-01 | 2026-12 | The most no-nonsense locally hosted AI code completion plugin for VS Code |
-| [llama.vscode](https://github.com/ggml-org/llama.vscode) | vscode | 1573 | 2025-01 | 2026-12 | llama.cpp's own extension: FIM completion against a local llama.cpp server |
+| [twinny](https://github.com/rjmacarthy/twinny) | vscode | 3737 | 2024-01 | 2026-12 | The most no-nonsense locally hosted AI code completion plugin for VS Code |
+| [llama.vscode](https://github.com/ggml-org/llama.vscode) | vscode | 1582 | 2025-01 | 2026-12 | llama.cpp's own extension: FIM completion against a local llama.cpp server |
 | [llm-vscode](https://github.com/huggingface/llm-vscode) | vscode | 1312 | 2023-06 | 2026-09 | Fork of Tabnine; renamed from huggingface-vscode, local completion via llm-ls |
 | [WizardCoder-VSC](https://github.com/mzbac/wizardCoder-vsc) | vscode | 147 | 2023-06 | 2026-12 | PoC, article available |
 
@@ -80,10 +80,10 @@ Editor extensions and servers that complete code using LLMs.
 
 | Name | Status | :star: | Released | Last activity | Notes |
 | ---- | ------ | ------ | -------- | ------------- | ----- |
-| [Tabby](https://github.com/TabbyML/tabby) | archived | 33921 | 2023-09 | 2026-06 | Completes the cursor selection |
-| [Fauxpilot](https://github.com/fauxpilot/fauxpilot) | abandoned | 14623 | 2022-09 | 2024-04 | Early local PoC |
+| [Tabby](https://github.com/TabbyML/tabby) | archived | 33913 | 2023-09 | 2026-06 | Completes the cursor selection |
+| [Fauxpilot](https://github.com/fauxpilot/fauxpilot) | abandoned | 14614 | 2022-09 | 2024-04 | Early local PoC |
 | [turbopilot](https://github.com/ravenscroftj/turbopilot) | archived | 3754 | 2023-04 | 2023-09 | Completions with FIM support, inspired by fauxpilot |
-| [Llama Coder](https://github.com/ex3ndr/llama-coder) | abandoned | 2077 | 2023-11 | 2024-05 | Uses Ollama |
+| [Llama Coder](https://github.com/ex3ndr/llama-coder) | abandoned | 2075 | 2023-11 | 2024-05 | Uses Ollama |
 | [StarcoderEx](https://github.com/Lisoveliy/StarCoderEx) | archived | 97 | 2023-05 | 2024-04 | Completes the cursor selection |
 | [LocalCompletion](https://github.com/lufixSch/LocalCompletion) | abandoned | 30 | 2023-11 | 2024-07 | Inline completion with support for any OpenAI compatible backend |
 | [KoboldAIConnect](https://github.com/Phiality-dot/KoboldAIConnect-VSCODE) | abandoned |  | 2023-10 |  | Copilot clone using local KoboldAI backend — Upstream repository no longer resolves (404 on 2026-11-06); link kept as history |
@@ -96,22 +96,22 @@ Chat and agent extensions inside your editor.
 
 | Name | Editors | :star: | Released | Last activity | Notes |
 | ---- | ------- | ------ | -------- | ------------- | ----- |
-| [Cline](https://github.com/cline/cline) | vscode | 72265 | 2024-07 | 2026-12 | Autonomous agent in VS Code; BYOK, local models via Ollama/LM Studio |
-| [Kilo Code](https://github.com/Kilo-Org/kilocode) | vscode, jetbrains | 28362 | 2025-03 | 2026-12 | Open-source agentic platform built on the Cline/Roo lineage |
-| [avante.nvim](https://github.com/avante-corp/avante.nvim) | vim | 18224 | 2024-08 | 2026-12 | Cursor-style Neovim plugin; provider-configurable, local backends supported |
-| [CodeCompanion.nvim](https://github.com/olimorris/codecompanion.nvim) | vim | 6987 | 2023-12 | 2026-12 | Neovim AI plugin with chat, inline and agent modes; Ollama adapter |
+| [Cline](https://github.com/cline/cline) | vscode | 72400 | 2024-07 | 2026-12 | Autonomous agent in VS Code; BYOK, local models via Ollama/LM Studio |
+| [Kilo Code](https://github.com/Kilo-Org/kilocode) | vscode, jetbrains | 28423 | 2025-03 | 2026-12 | Open-source agentic platform built on the Cline/Roo lineage |
+| [avante.nvim](https://github.com/avante-corp/avante.nvim) | vim | 18228 | 2024-08 | 2026-12 | Cursor-style Neovim plugin; provider-configurable, local backends supported |
+| [CodeCompanion.nvim](https://github.com/olimorris/codecompanion.nvim) | vim | 7000 | 2023-12 | 2026-12 | Neovim AI plugin with chat, inline and agent modes; Ollama adapter |
 
 <details>
 <summary>8 inactive</summary>
 
 | Name | Status | :star: | Released | Last activity | Notes |
 | ---- | ------ | ------ | -------- | ------------- | ----- |
-| [continue](https://github.com/continuedev/continue) | archived | 36705 | 2023-05 | 2026-12 | VSCode & JetBrains extension with chat, tab-autocomplete, and actions. — Final 2.0.0 released; README says no longer maintained and read-only (checked 2026-12-03). |
-| [Roo Code](https://github.com/RooCodeInc/Roo-Code) | archived | 24219 | 2024-10 | 2026-05 | Cline fork that grew into a team-of-agents extension; archived 2026 |
-| [Refact.AI](https://github.com/smallcloudai/refact) | archived | 3531 | 2023-10 | 2026-05 | Full self-hostable code completion, chat and training service, complete with VSCode extension. — Development moved to JegernOUTT/refact. |
+| [continue](https://github.com/continuedev/continue) | archived | 36747 | 2023-05 | 2026-12 | VSCode & JetBrains extension with chat, tab-autocomplete, and actions. — Final 2.0.0 released; README says no longer maintained and read-only (checked 2026-12-03). |
+| [Roo Code](https://github.com/RooCodeInc/Roo-Code) | archived | 24215 | 2024-10 | 2026-05 | Cline fork that grew into a team-of-agents extension; archived 2026 |
+| [Refact.AI](https://github.com/smallcloudai/refact) | archived | 3532 | 2023-10 | 2026-05 | Full self-hostable code completion, chat and training service, complete with VSCode extension. — Development moved to JegernOUTT/refact. |
 | [rift](https://github.com/morph-labs/rift) | abandoned | 3051 | 2023-06 |  | VSCode extension. Lets you write code by chatting, makes your IDE agentic, AI engineer that works alongside you. — Upstream repository no longer resolves (404 on 2026-11-06); link kept as history |
-| [gen.nvim](https://github.com/David-Kunz/gen.nvim) | abandoned | 1522 | 2023-10 | 2025-05 | Edit selection using custom prompts |
-| [Privy](https://github.com/srikanth235/privy) | abandoned | 990 | 2024-01 | 2024-05 | A privacy-first coding assistant. |
+| [gen.nvim](https://github.com/David-Kunz/gen.nvim) | abandoned | 1521 | 2023-10 | 2025-05 | Edit selection using custom prompts |
+| [Privy](https://github.com/srikanth235/privy) | abandoned | 989 | 2024-01 | 2024-05 | A privacy-first coding assistant. |
 | [uniteai](https://github.com/freckletonj/uniteai) | abandoned | 338 | 2023-08 | 2025-02 |  |
 | [wingman](https://github.com/nvms/wingman) | archived | 70 | 2023-12 | 2024-06 | Prompts. Presets. Modes. |
 
@@ -123,9 +123,9 @@ Editors with built-in LLM support.
 
 | Name | Editors | :star: | Released | Last activity | Notes |
 | ---- | ------- | ------ | -------- | ------------- | ----- |
-| [Zed](https://github.com/zed-industries/zed) | zed | 97326 | 2023-03 | 2026-12 | Native editor with Ollama/LM Studio providers and an agent panel |
-| [Cursor](https://github.com/cursor/cursor) | vscode | 33420 | 2023-03 | 2026-05 | Fork of VSCode, not open-source — Closed source; the repository is only an issue tracker, so its push date says nothing. |
-| [Void](https://github.com/voideditor/void) | vscode | 28678 | 2024-09 | 2026-12 | Open-source Cursor alternative (VSCode fork); archived 2026 |
+| [Zed](https://github.com/zed-industries/zed) | zed | 97723 | 2023-03 | 2026-12 | Native editor with Ollama/LM Studio providers and an agent panel |
+| [Cursor](https://github.com/cursor/cursor) | vscode | 33427 | 2023-03 | 2026-05 | Fork of VSCode, not open-source — Closed source; the repository is only an issue tracker, so its push date says nothing. |
+| [Void](https://github.com/voideditor/void) | vscode | 28674 | 2024-09 | 2026-12 | Open-source Cursor alternative (VSCode fork); archived 2026 |
 
 ## 🐚 CLI Agents
 
@@ -133,20 +133,20 @@ Terminal-based coding agents.
 
 | Name | Editors | :star: | Released | Last activity | Notes |
 | ---- | ------- | ------ | -------- | ------------- | ----- |
-| [OpenCode](https://github.com/anomalyco/opencode) |  | 234854 | 2025-04 | 2026-12 | Provider-agnostic terminal agent with local provider support |
-| [Codex CLI](https://github.com/openai/codex) |  | 139389 | 2025-04 | 2026-12 | OpenAI's terminal agent; --oss runs it against a local open-weight model |
-| [Goose](https://github.com/aaif-goose/goose) |  | 57947 | 2024-08 | 2026-12 | Extensible local agent with MCP extensions; install, execute, edit, test |
-| [aider](https://github.com/paul-gauthier/aider) 🐌 |  | 50555 | 2023-06 | 2026-05 | AI pair programming in your terminal, works well with pre-existing, larger codebases |
-| [Qwen Code](https://github.com/QwenLM/qwen-code) |  | 31504 | 2025-06 | 2026-12 | Qwen's terminal agent, tuned for open-weight Qwen coder models |
-| [Crush](https://github.com/charmbracelet/crush) |  | 29795 | 2025-05 | 2026-12 | Charm's glamorous terminal agent; any provider including local |
-| [gptme](https://github.com/ErikBjare/gptme) |  | 4512 | ~2023-03 | 2026-12 | Supporting open models. Developed by me, @ErikBjare |
+| [OpenCode](https://github.com/anomalyco/opencode) |  | 236971 | 2025-04 | 2026-12 | Provider-agnostic terminal agent with local provider support |
+| [Codex CLI](https://github.com/openai/codex) |  | 140327 | 2025-04 | 2026-12 | OpenAI's terminal agent; --oss runs it against a local open-weight model |
+| [Goose](https://github.com/aaif-goose/goose) |  | 58295 | 2024-08 | 2026-12 | Extensible local agent with MCP extensions; install, execute, edit, test |
+| [aider](https://github.com/paul-gauthier/aider) 🐌 |  | 50628 | 2023-06 | 2026-05 | AI pair programming in your terminal, works well with pre-existing, larger codebases |
+| [Qwen Code](https://github.com/QwenLM/qwen-code) |  | 31622 | 2025-06 | 2026-12 | Qwen's terminal agent, tuned for open-weight Qwen coder models |
+| [Crush](https://github.com/charmbracelet/crush) |  | 29880 | 2025-05 | 2026-12 | Charm's glamorous terminal agent; any provider including local |
+| [gptme](https://github.com/ErikBjare/gptme) |  | 4599 | ~2023-03 | 2026-12 | Supporting open models. Developed by me, @ErikBjare |
 
 <details>
 <summary>2 inactive</summary>
 
 | Name | Status | :star: | Released | Last activity | Notes |
 | ---- | ------ | ------ | -------- | ------------- | ----- |
-| [Plandex](https://github.com/plandex-ai/plandex) | abandoned | 15936 | 2024-03 | 2025-10 | Plan-then-execute terminal agent aimed at large, real-world tasks |
+| [Plandex](https://github.com/plandex-ai/plandex) | abandoned | 15945 | 2024-03 | 2025-10 | Plan-then-execute terminal agent aimed at large, real-world tasks |
 | [mentat](https://github.com/biobootloader/mentat) | archived | 2530 | 2023-07 | 2025-01 | Mentat coordinates edits across multiple locations and files. |
 
 </details>
@@ -157,16 +157,16 @@ Tools that try to generate projects/features from specification.
 
 | Name | Editors | :star: | Released | Last activity | Notes |
 | ---- | ------- | ------ | -------- | ------------- | ----- |
-| [OpenHands](https://github.com/OpenHands/OpenHands) |  | 95970 | 2024-03 | 2026-12 | AI-driven development platform; runs locally or in sandboxed containers |
-| [SWE-agent](https://github.com/SWE-agent/SWE-agent) |  | 21007 | 2024-04 | 2026-12 | Issue-to-patch research agent (NeurIPS 2024); works with any LM |
+| [OpenHands](https://github.com/OpenHands/OpenHands) |  | 96542 | 2024-03 | 2026-12 | AI-driven development platform; runs locally or in sandboxed containers |
+| [SWE-agent](https://github.com/SWE-agent/SWE-agent) |  | 21048 | 2024-04 | 2026-12 | Issue-to-patch research agent (NeurIPS 2024); works with any LM |
 
 <details>
 <summary>3 inactive</summary>
 
 | Name | Status | :star: | Released | Last activity | Notes |
 | ---- | ------ | ------ | -------- | ------------- | ----- |
-| [gpt-engineer](https://github.com/AntonOsika/gpt-engineer) | archived | 54905 | 2023-06 | 2025-05 | Specify what you want it to build, the AI asks for clarification, and then builds it. |
-| [gpt-pilot](https://github.com/Pythagora-io/gpt-pilot) | abandoned | 33610 | 2023-07 | 2026-06 | Very similar to gpt-engineer — Unmaintained. Shipped a credential stealer from 2025-08 to 2026-06: read the notice in its README before running. |
+| [gpt-engineer](https://github.com/AntonOsika/gpt-engineer) | archived | 54894 | 2023-06 | 2025-05 | Specify what you want it to build, the AI asks for clarification, and then builds it. |
+| [gpt-pilot](https://github.com/Pythagora-io/gpt-pilot) | abandoned | 33609 | 2023-07 | 2026-06 | Very similar to gpt-engineer — Unmaintained. Shipped a credential stealer from 2025-08 to 2026-06: read the notice in its README before running. |
 | [clippinator](https://github.com/ennucore/clippinator) | abandoned | 411 | 2023-04 | 2024-05 | Uses a team of agents to plan, write, debug, and test |
 
 </details>
@@ -178,8 +178,8 @@ Similar to/inspired by ChatGPT's "Advanced Data Analysis" feature (previously "C
 
 | Name | Editors | :star: | Released | Last activity | Notes |
 | ---- | ------- | ------ | -------- | ------------- | ----- |
-| [Open WebUI](https://github.com/open-webui/open-webui) |  | 161613 | 2023-10 | 2026-12 | Self-hosted chat UI for Ollama and OpenAI-compatible backends |
-| [open-interpreter](https://github.com/KillianLucas/open-interpreter) |  | 69109 | ~2023-07 | 2026-12 | open-source, locally running implementation of OpenAI's Code Interpreter |
+| [Open WebUI](https://github.com/open-webui/open-webui) |  | 162280 | 2023-10 | 2026-12 | Self-hosted chat UI for Ollama and OpenAI-compatible backends |
+| [open-interpreter](https://github.com/KillianLucas/open-interpreter) |  | 69133 | ~2023-07 | 2026-12 | open-source, locally running implementation of OpenAI's Code Interpreter |
 
 <details>
 <summary>3 inactive</summary>
@@ -198,9 +198,9 @@ Local model servers.
 
 | Name | Editors | :star: | Released | Last activity | Notes |
 | ---- | ------- | ------ | -------- | ------------- | ----- |
-| [ollama](https://github.com/jmorganca/ollama) |  | 190897 | 2023-08 | 2026-12 | Easily get up and running with large language models locally. |
-| [llama.cpp](https://github.com/ggml-org/llama.cpp) |  | 140022 | 2023-03 | 2026-12 | C/C++ inference for GGUF models; the local backend behind many tools |
-| [vLLM](https://github.com/vllm-project/vllm) |  | 99224 | 2023-06 | 2026-12 | High-throughput serving engine for open-weight models |
+| [ollama](https://github.com/jmorganca/ollama) |  | 191653 | 2023-08 | 2026-12 | Easily get up and running with large language models locally. |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) |  | 141001 | 2023-03 | 2026-12 | C/C++ inference for GGUF models; the local backend behind many tools |
+| [vLLM](https://github.com/vllm-project/vllm) |  | 99730 | 2023-06 | 2026-12 | High-throughput serving engine for open-weight models |
 
 ## 🧰 Other
 
@@ -213,7 +213,7 @@ Misc relevant useful tools.
 
 | Name | Status | :star: | Released | Last activity | Notes |
 | ---- | ------ | ------ | -------- | ------------- | ----- |
-| [localpilot](https://github.com/danielgross/localpilot) | abandoned | 3330 | 2023-10 | 2024-02 | Utility for easily hosting models locally, for use with official Copilot extension using custom API endpoint. |
+| [localpilot](https://github.com/danielgross/localpilot) | abandoned | 3329 | 2023-10 | 2024-02 | Utility for easily hosting models locally, for use with official Copilot extension using custom API endpoint. |
 | [Clipboard Conqueror](https://github.com/aseichter2007/ClipboardConqueror) | abandoned | 444 | 2023-12 | 2025-01 | Copy-paste copilot alternative usable from any editor. No autocomplete, no integration; manual context management made easy. |
 
 </details>
@@ -224,16 +224,16 @@ Open-weight models relevant for local Copilot-use, most recent first.
 
 | Name | Size | Languages | :star: | Released | Notes |
 | ---- | ---- | --------- | ------ | -------- | ----- |
-| [Qwen3.6 27B](https://huggingface.co/Qwen/Qwen3.6-27B) | 27B | Many | 2349 | 2026-04 |  |
-| [Qwen3.6 35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) | 35B (MoE, 3B active) | Many | 3264 | 2026-04 |  |
-| [Devstral Small 2](https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512) | 24B | Many | 705 | 2025-12 |  |
-| [gpt-oss](https://huggingface.co/openai/gpt-oss-120b) | 20/120B (MoE) | Many | 5531 | 2025-08 | OpenAI's open-weight models; designed for single-GPU local inference |
-| [Qwen3-Coder](https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct) | 480B (35B active) | Many | 1395 | 2025-07 |  |
-| [Devstral Small 2507](https://huggingface.co/mistralai/Devstral-Small-2507) | 24B | Many | 369 | 2025-07 | Mistral agentic coding model; runs on a single 24GB GPU |
-| [Deepseek R1](https://huggingface.co/deepseek-ai/DeepSeek-R1) | 671B | Many | 13738 | 2025-01 |  |
-| [Qwen 2.5 Coder](https://github.com/QwenLM/Qwen2.5-Coder) | 32b | 92 different languages | 16898 | 2024-11 |  |
-| [DeepSeek-Coder-V2](https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct) | 16/236B (MoE, 2.4/21B active) | 338 | 706 | 2024-06 |  |
-| [StarCoder2](https://huggingface.co/bigcode/starcoder2-15b) | 3/7/15B | 600+ | 685 | 2024-02 |  |
+| [Qwen3.6 27B](https://huggingface.co/Qwen/Qwen3.6-27B) | 27B | Many | 2343 | 2026-04 |  |
+| [Qwen3.6 35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) | 35B (MoE, 3B active) | Many | 3268 | 2026-04 |  |
+| [Devstral Small 2](https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512) | 24B | Many | 711 | 2025-12 |  |
+| [gpt-oss](https://huggingface.co/openai/gpt-oss-120b) | 20/120B (MoE) | Many | 5551 | 2025-08 | OpenAI's open-weight models; designed for single-GPU local inference |
+| [Qwen3-Coder](https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct) | 480B (35B active) | Many | 1394 | 2025-07 |  |
+| [Devstral Small 2507](https://huggingface.co/mistralai/Devstral-Small-2507) | 24B | Many | 368 | 2025-07 | Mistral agentic coding model; runs on a single 24GB GPU |
+| [Deepseek R1](https://huggingface.co/deepseek-ai/DeepSeek-R1) | 671B | Many | 13745 | 2025-01 |  |
+| [Qwen 2.5 Coder](https://github.com/QwenLM/Qwen2.5-Coder) | 32b | 92 different languages | 16901 | 2024-11 |  |
+| [DeepSeek-Coder-V2](https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct) | 16/236B (MoE, 2.4/21B active) | 338 | 707 | 2024-06 |  |
+| [StarCoder2](https://huggingface.co/bigcode/starcoder2-15b) | 3/7/15B | 600+ | 686 | 2024-02 |  |
 | [Phind CodeLlama v2](https://huggingface.co/Phind/Phind-CodeLlama-34B-v2) | 34B | Many | 830 | 2023-08 |  |
 | [WizardCoder-Python](https://huggingface.co/WizardLM/WizardCoder-Python-34B-V1.0) | 7/13/34B | Python | 773 | 2023-08 |  |
 | [WizardCoder](https://huggingface.co/WizardLM/WizardCoder-15B-V1.0) | 15B | 80+ | 761 | 2023-06 | Fine-tuning of Starcoder |
@@ -245,9 +245,9 @@ Open-weight models relevant for local Copilot-use, most recent first.
 
 | Name | Status | Size | Languages | :star: | Released | Notes |
 | ---- | ------ | ---- | --------- | ------ | -------- | ----- |
-| [CodeLlama](https://github.com/facebookresearch/codellama) | archived | 7/13/34B | Many | 16178 | 2023-08 |  |
+| [CodeLlama](https://github.com/facebookresearch/codellama) | archived | 7/13/34B | Many | 16176 | 2023-08 |  |
 | [replit-glaive](https://huggingface.co/sahil2801/replit-code-instruct-glaive) | abandoned | 3B | 1? | 88 | 2023-07 | Small model fine-tuned on high-quality data with impressive performance. — Model page no longer resolves (401 on 2026-12-01); link kept as history |
-| [Starcoder](https://github.com/bigcode-project/starcoder) | superseded by StarCoder2 | 15B | 80+ | 7495 | 2023-05 |  |
+| [Starcoder](https://github.com/bigcode-project/starcoder) | superseded by StarCoder2 | 15B | 80+ | 7490 | 2023-05 |  |
 
 </details>
 
@@ -259,14 +259,14 @@ Datasets relevant for training models.
 
 | Name | Size | Languages | :star: | Released | Notes |
 | ---- | ---- | --------- | ------ | -------- | ----- |
-| [The Stack v2](https://huggingface.co/datasets/bigcode/the-stack-v2) | 67.5TB (raw) | 600+ | 905 | 2024-02 | Successor to The Stack; adds Software Heritage archive sources |
+| [The Stack v2](https://huggingface.co/datasets/bigcode/the-stack-v2) | 67.5TB (raw) | 600+ | 993 | 2024-02 | Successor to The Stack; adds Software Heritage archive sources |
 
 <details>
 <summary>1 inactive</summary>
 
 | Name | Status | Size | Languages | :star: | Released | Notes |
 | ---- | ------ | ---- | --------- | ------ | -------- | ----- |
-| [The Stack](https://huggingface.co/datasets/bigcode/the-stack) | superseded by The Stack v2 | 3TB/6TB | 358 | 1111 | 2022-10 | Excludes weak-copyleft licenses (MPL, LGPL, EGL) since v1.1 |
+| [The Stack](https://huggingface.co/datasets/bigcode/the-stack) | superseded by The Stack v2 | 3TB/6TB | 358 | 1114 | 2022-10 | Excludes weak-copyleft licenses (MPL, LGPL, EGL) since v1.1 |
 
 </details>
 
