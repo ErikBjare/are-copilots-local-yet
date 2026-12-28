@@ -2,11 +2,13 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import generate_readme  # noqa: E402
 from generate_readme import SECTIONS, build_context, render  # noqa: E402
 
 META = {
@@ -99,6 +101,41 @@ def test_status_context_survives_every_table():
     ]:
         row = next(line for line in history.splitlines() if f"[{name}]" in line)
         assert note in row
+
+
+@pytest.fixture
+def readme_root(tmp_path, monkeypatch):
+    monkeypatch.setattr(generate_readme, "ROOT", tmp_path)
+    data = tmp_path / "data"
+    data.mkdir()
+    (data / "data.yaml").write_text(
+        "completion:\n  - name: Café\n    link: https://x.test/live\n", encoding="utf-8"
+    )
+    (data / "metadata.yaml").write_text("{}\n", encoding="utf-8")
+    (tmp_path / "README.md.in").write_text(
+        "🛠️ {{ active.completion[0].name }}\n", encoding="utf-8"
+    )
+    return tmp_path
+
+
+def test_generate_readme_writes_utf8_with_lf(readme_root):
+    generate_readme.main()
+    assert (readme_root / "README.md").read_bytes() == "🛠️ Café\n".encode("utf-8")
+
+
+def test_generate_readme_preserves_existing_file_on_encoding_error(readme_root):
+    readme = readme_root / "README.md"
+    readme.write_bytes(b"previous README\n")
+    # A YAML escape can introduce a lone surrogate that UTF-8 cannot encode.
+    (readme_root / "data" / "data.yaml").write_text(
+        'completion:\n  - name: "\\uD800"\n    link: https://x.test/live\n',
+        encoding="utf-8",
+    )
+
+    with pytest.raises(UnicodeEncodeError):
+        generate_readme.main()
+
+    assert readme.read_bytes() == b"previous README\n"
 
 
 def test_real_readme_structure():

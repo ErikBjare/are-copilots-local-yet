@@ -99,9 +99,13 @@ def render(data: dict, metadata: dict) -> str:
 
 
 def main() -> None:
-    data = yaml.safe_load((ROOT / "data" / "data.yaml").read_text())
-    metadata = yaml.safe_load((ROOT / "data" / "metadata.yaml").read_text()) or {}
-    (ROOT / "README.md").write_text(render(data, metadata))
+    data_dir = ROOT / "data"
+    data = yaml.safe_load((data_dir / "data.yaml").read_text(encoding="utf-8"))
+    metadata = (
+        yaml.safe_load((data_dir / "metadata.yaml").read_text(encoding="utf-8")) or {}
+    )
+    # Encode before opening the file so a bad character cannot truncate the README.
+    (ROOT / "README.md").write_bytes(render(data, metadata).encode("utf-8"))
     print("README.md generated")
 
 
