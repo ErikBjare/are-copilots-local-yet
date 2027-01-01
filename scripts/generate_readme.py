@@ -4,6 +4,7 @@
 from collections import Counter
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 import yaml
 from jinja2 import Environment, FileSystemLoader
@@ -88,6 +89,26 @@ def build_context(data: dict, metadata: dict) -> dict:
     }
 
 
+def md_cell(value: object) -> str:
+    """Escape pipes and newlines so a cell value cannot break a Markdown table."""
+    if value is None:
+        return ""
+    text = str(value).replace("\r\n", " ").replace("\r", " ").replace("\n", " ")
+    return text.replace("|", r"\|")
+
+
+def md_link_text(value: object) -> str:
+    """Escape Markdown table and link-label delimiters in a link's display text."""
+    return md_cell(value).replace("[", r"\[").replace("]", r"\]")
+
+
+def md_url(value: object) -> str:
+    """Percent-encode characters that could break a Markdown link or table cell."""
+    if value is None:
+        return ""
+    return quote(str(value), safe="A-Za-z0-9._~:/?#[]@!$&'*+,;=%-")
+
+
 def render(data: dict, metadata: dict) -> str:
     env = Environment(
         loader=FileSystemLoader(ROOT),
@@ -95,6 +116,9 @@ def render(data: dict, metadata: dict) -> str:
         lstrip_blocks=True,
         keep_trailing_newline=True,
     )
+    env.filters["md_cell"] = md_cell
+    env.filters["md_link_text"] = md_link_text
+    env.filters["md_url"] = md_url
     return env.get_template("README.md.in").render(build_context(data, metadata))
 
 

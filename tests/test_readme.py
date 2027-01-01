@@ -137,3 +137,25 @@ def test_toc_anchors_resolve():
     }
     links = set(re.findall(r"\]\(#([^)]+)\)", md))
     assert links <= anchors, links - anchors
+
+
+def test_render_escapes_table_and_link_injection_defense_in_depth():
+    data = {
+        "models": [
+            {
+                "name": "Evil | 1\n| [Phish](https://evil.example)",
+                "link": "https://example.com/tool)|injected\nrow",
+                "size": "7B | fake\nrow",
+                "languages": "Python\n| Rust",
+                "notes": "Note | cell\nbreak",
+                "status_note": "Status | cell\nbreak",
+            }
+        ]
+    }
+    md = render(data, META)
+    assert "\n| [Phish](https://evil.example)" not in md
+    for table in re.findall(r"(?:^\|.*\n)+", md, re.M):
+        rows = table.splitlines()
+        # Count unescaped pipes per row; every row must match the table header.
+        unescaped = {len(re.findall(r"(?<!\\)\|", row)) for row in rows}
+        assert len(unescaped) == 1, table[:300]

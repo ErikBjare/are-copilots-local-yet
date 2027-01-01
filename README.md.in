@@ -63,10 +63,10 @@ What going local gets you:
 
 Tools are sorted by stars. 🐌 means no push in 4-12 months. Projects that are archived, superseded or without a push for 12 months are folded away under each table, and everything is in the [History](#-history). Activity is the latest push to the repository.
 
-{% macro name(item) %}[{{ item.name }}]({{ item.link }}){% if item.status == "maintained-slowly" %} 🐌{% endif %}{% endmacro %}
+{% macro name(item) %}[{{ item.name | md_link_text }}]({{ item.link | md_url }}){% if item.status == "maintained-slowly" %} 🐌{% endif %}{% endmacro %}
 {% macro stars(item) %}{{ item.stars if item.stars is not none else "" }}{% endmacro %}
-{% macro why(item) %}{{ [item.notes, item.status_note] | select | join(" — ") }}{% endmacro %}
-{% macro status(item) %}{{ item.status or "" }}{% if item.superseded_by %} by {{ item.superseded_by }}{% endif %}{% endmacro %}
+{% macro why(item) %}{{ [item.notes, item.status_note] | select | join(" — ") | md_cell }}{% endmacro %}
+{% macro status(item) %}{{ item.status or "" }}{% if item.superseded_by %} by {{ item.superseded_by | md_cell }}{% endif %}{% endmacro %}
 {% macro tools(key) %}
 {% if active[key] %}
 | Name | Editors | :star: | Released | Last activity | Notes |
@@ -95,7 +95,7 @@ Tools are sorted by stars. 🐌 means no push in 4-12 months. Projects that are 
 | Name | Size | Languages | :star: | Released | Notes |
 | ---- | ---- | --------- | ------ | -------- | ----- |
 {% for item in active[key] %}
-| {{ name(item) }} | {{ item.size or "" }} | {{ item.languages or "" }} | {{ stars(item) }} | {{ item.since_label }} | {{ why(item) }} |
+| {{ name(item) }} | {{ item.size | md_cell }} | {{ item.languages | md_cell }} | {{ stars(item) }} | {{ item.since_label }} | {{ why(item) }} |
 {% endfor %}
 {% if inactive[key] %}
 
@@ -105,7 +105,7 @@ Tools are sorted by stars. 🐌 means no push in 4-12 months. Projects that are 
 | Name | Status | Size | Languages | :star: | Released | Notes |
 | ---- | ------ | ---- | --------- | ------ | -------- | ----- |
 {% for item in inactive[key] %}
-| {{ name(item) }} | {{ status(item) }} | {{ item.size or "" }} | {{ item.languages or "" }} | {{ stars(item) }} | {{ item.since_label }} | {{ why(item) }} |
+| {{ name(item) }} | {{ status(item) }} | {{ item.size | md_cell }} | {{ item.languages | md_cell }} | {{ stars(item) }} | {{ item.since_label }} | {{ why(item) }} |
 {% endfor %}
 
 </details>
@@ -180,7 +180,7 @@ Every entry in this list, oldest first. `~` marks a repository creation date, us
 | Released | Name | Category | Status | Last activity | Status note |
 | -------- | ---- | -------- | ------ | ------------- | ----------- |
 {% for item in history %}
-| {{ item.since_label }} | [{{ item.name }}]({{ item.link }}) | {{ item.category }} | {{ status(item) }} | {{ item.last_activity }} | {{ item.status_note or "" }} |
+| {{ item.since_label }} | [{{ item.name | md_link_text }}]({{ item.link | md_url }}) | {{ item.category }} | {{ status(item) }} | {{ item.last_activity }} | {{ item.status_note | md_cell }} |
 {% endfor %}
 
 This list was [announced on Twitter][announce] in July 2023.
